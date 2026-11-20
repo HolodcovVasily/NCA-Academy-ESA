@@ -101,16 +101,16 @@ body{font-family:Inter,system-ui,sans-serif}
       <div class="flex flex-wrap justify-between items-center gap-4">
         <h1 class="text-lg font-bold tracking-tighter text-[#001453]">Формирование групп на аттестацию</h1>
         <div class="flex items-center gap-2">
-          <button id="prev" class="p-2 rounded-full hover:bg-surface-container" title="Предыдущая неделя">
+          <button id="prev" class="p-2 rounded-full hover:bg-surface-container" title="Предыдущий период">
             <span class="material-symbols-outlined">chevron_left</span>
           </button>
           <div class="relative">
-            <button id="pill" class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-full hover:bg-surface-container transition-colors">
+            <button id="pill" class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded hover:bg-surface-container transition-colors">
 <!--              <span class="w-2 h-2 bg-surface-tint rounded-full animate-pulse"></span>-->
               <span id="plabel" class="text-label-md font-semibold"></span>
               <span class="material-symbols-outlined text-[18px]">expand_more</span>
             </button>
-            <div id="drop" class="hidden absolute right-0 top-full mt-2 w-72 bg-surface-container rounded-xl shadow-xl z-[100] border border-outline-variant/30">
+            <div id="drop" class="hidden absolute right-0 top-full mt-2 w-72 bg-surface-container rounded shadow-xl z-[100] border border-outline-variant/30">
               <div class="p-3 flex gap-2 border-b border-outline-variant/30">
                 <select id="yr" class="inp" aria-label="Год"></select>
                 <select id="mo" class="inp" aria-label="Месяц"></select>
@@ -118,11 +118,11 @@ body{font-family:Inter,system-ui,sans-serif}
               <div id="wks" class="flex flex-col py-2 max-h-60 overflow-y-auto cs"></div>
             </div>
           </div>
-          <button id="next" class="p-2 rounded-full hover:bg-surface-container" title="Следующая неделя">
+          <button id="next" class="p-2 rounded-full hover:bg-surface-container" title="Следующий период">
             <span class="material-symbols-outlined">chevron_right</span>
           </button>
         </div>
-        <button onclick="window.location.href='./Результаты за период/Результаты.html'" class="bg-surface-container-lowest text-on-surface px-6 py-3 rounded-full font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all">
+        <button onclick="window.location.href='./Результаты за период/Результаты.html'" class="px-6 py-4 text-sm font-semibold border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all">
           <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
           <!--        <span class="material-symbols-outlined" data-icon="picture_as_pdf">print</span>-->
           Результаты за период
@@ -132,7 +132,7 @@ body{font-family:Inter,system-ui,sans-serif}
     </header>
     <div id="banner"></div>
     <div class="flex-1 flex flex-col xl:flex-row xl:overflow-hidden p-container-padding gap-container-padding">
-      <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden">
+      <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-lowest rounded overflow-hidden">
         <div class="p-6 pb-2">
           <div class="flex items-center justify-between mb-4">
             <h2 class="text-headline-md font-bold">Нераспределенные претенденты периода</h2>
@@ -140,9 +140,9 @@ body{font-family:Inter,system-ui,sans-serif}
           </div>
           <div class="flex gap-2">
             <div class="relative flex-1">
-              <input id="q" class="inp pl-11 py-3" placeholder="Поиск по ФИО..." type="text">
+              <input id="q" class="w-full pl-9 pr-4 py-2 bg-brand-lowest text-xs border-none rounded-md ring-1 ring-slate-200 focus:ring-brand-primary" placeholder="Поиск по ФИО..." type="text">
             </div>
-            <select id="cat" class="inp !w-auto" aria-label="Категория">
+            <select id="cat" class="px-3 py-2 bg-brand-lowest text-xs border-none rounded-md ring-1 ring-slate-200 focus:ring-brand-primary appearance-none text-slate-600" aria-label="Категория">
               <option value="">Все категории</option>
               <option>Специалист по ТИ</option>
               <option>Стажер</option>
@@ -167,48 +167,48 @@ body{font-family:Inter,system-ui,sans-serif}
         </div>
         <p class="px-6 pb-4 text-xs text-outline">Порядок: сначала истекший срок, затем более ранний срок, при равенстве — более ранняя заявка.</p>
       </section>
-      <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-low rounded-xl xl:overflow-auto cs">
+      <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-low rounded xl:overflow-auto cs">
         <div class="p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
             <h2 class="text-headline-md font-bold">Аттестационные группы периода</h2>
             <div class="flex gap-2">
-              <button id="auto" class="px-4 py-2 rounded-lg bg-surface-container-lowest font-label-md text-label-md flex items-center gap-2 hover:bg-white">
+              <button id="auto" class="px-6 py-4 text-sm font-semibold border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all">
                 <span class="material-symbols-outlined text-[18px]">bolt</span>Автораспределение
               </button>
-              <button id="newg" class="primary-gradient text-on-primary px-4 py-2 rounded-lg text-label-md font-bold flex items-center gap-2">
+              <button id="newg" class="primary-gradient text-on-primary w-full  py-4 px-6 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all">
                 <span class="material-symbols-outlined text-[18px]">add</span>Добавить группу
               </button>
             </div>
           </div>
           <div id="groups" class="space-y-4"></div>
         </div>
-        <div class="flex flex-wrap gap-6 px-6 pb-6 mt-auto">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-            <span class="text-xs font-bold text-outline">Открыта</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-[#4e69c3]"></span>
-            <span class="text-xs font-bold text-outline">Сформирована</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-[#ffa12b]"></span>
-            <span class="text-xs font-bold text-outline">Аттестация проведена</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-[#a10f0f]"></span>
-            <span class="text-xs font-bold text-outline">Апелляция</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-slate-400"></span>
-            <span class="text-xs font-bold text-outline">Закрыта</span>
-          </div>
-        </div>
+<!--        <div class="flex flex-wrap gap-6 px-6 pb-6 mt-auto">-->
+<!--          <div class="flex items-center gap-2">-->
+<!--            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>-->
+<!--            <span class="text-xs font-bold text-outline">Открыта</span>-->
+<!--          </div>-->
+<!--          <div class="flex items-center gap-2">-->
+<!--            <span class="w-3 h-3 rounded-full bg-[#4e69c3]"></span>-->
+<!--            <span class="text-xs font-bold text-outline">Сформирована</span>-->
+<!--          </div>-->
+<!--          <div class="flex items-center gap-2">-->
+<!--            <span class="w-3 h-3 rounded-full bg-[#ffa12b]"></span>-->
+<!--            <span class="text-xs font-bold text-outline">Аттестация проведена</span>-->
+<!--          </div>-->
+<!--          <div class="flex items-center gap-2">-->
+<!--            <span class="w-3 h-3 rounded-full bg-[#a10f0f]"></span>-->
+<!--            <span class="text-xs font-bold text-outline">Апелляция</span>-->
+<!--          </div>-->
+<!--          <div class="flex items-center gap-2">-->
+<!--            <span class="w-3 h-3 rounded-full bg-slate-400"></span>-->
+<!--            <span class="text-xs font-bold text-outline">Закрыта</span>-->
+<!--          </div>-->
+<!--        </div>-->
       </section>
     </div>
   </main>
 </div>
-<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-6 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-xl text-sm opacity-0 pointer-events-none transition-opacity z-[200] max-w-[90vw]"></div>
+<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-6 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded text-sm opacity-0 pointer-events-none transition-opacity z-[200] max-w-[90vw]"></div>
 <script>
 const TODAY=new Date(2026,10,17),DAY=864e5,MAX=25;
 const MON=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
@@ -220,7 +220,7 @@ const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)}
 function isoWeek(m){const t=addD(m,3);const j=new Date(t.getFullYear(),0,4);return {w:1+Math.round(((t-j)/DAY-3+((j.getDay()+6)%7))/7),y:t.getFullYear()}}
 function workdays(a,b){let n=0;for(let d=addD(a,0);d<b;d=addD(d,1)){const g=d.getDay();if(g&&g<6)n++}return n}
 const fio=["Иванов Алексей Петрович","Кравец Ольга Николаевна","Сидоренко Игорь Васильевич","Мельник Татьяна Андреевна","Бондаренко Сергей Олегович","Ткаченко Екатерина Сергевна","Захаров Дмитрий Иванович","Лебедева Жанна Аркадьевна","Гринёв Павел Артемович","Новикова Анна Дмитриевна","Волков Роман Станиславович","Орлова Светлана Юрьевна","Рогов Артём Игоревич","Савчук Наталья Павловна","Дьяченко Виктор Леонидович","Климова Ирина Борисовна","Комаров Антон Евгеньевич","Белова Юлия Романовна","Попов Анатолий Петрович","Федорова Алла Георгиевна","Шевцов Константин Львович","Карпенко Вера Тимофеевна","Тихонов Глеб Алексеевич","Макарова Диана Руслановна","Назаров Олег Ильич","Гусева Полина Викторовна","Мартынов Юрий Семёнович","Яковлева Кира Степановна","Остапенко Борис Данилович","Зубова Лидия Аркадьевна","Крылов Никита Сергеевич","Власова Евгения Андреевна","Павленко Руслан Михайлович","Соколова Дарья Игоревна"];
-const tors=[["РУП Национальное кадастровое агентство","отдел"],["РУП Брестское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Витебское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Гомельское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Гродненское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Минское городское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Минское областное агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Могилевское агентство по государственной регистрации и земельному кадастру","филиал"]];
+const tors=[["ГУП Национальное кадастровое агентство","отдел"],["РУП Брестское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Витебское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Гомельское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Гродненское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Минское городское агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Минское областное агентство по государственной регистрации и земельному кадастру","филиал"],["РУП Могилевское агентство по государственной регистрации и земельному кадастру","филиал"]];
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const S={};let cur=null,sel=new Set(),uid=1;
 function gen(m){
@@ -246,9 +246,9 @@ const SB={open:["Открыта","bg-emerald-500","border-emerald-500"],formed:[
 function render(){
   const s=st(cur),total=s.pool.length+s.groups.reduce((a,g)=>a+g.apps.length,0),left=Math.floor((cur-TODAY)/DAY);
   $("plabel").textContent=`Период: ${fmt(cur)} – ${fmt(addD(cur,6))}`;
-  const box=(v,l,c="")=>`<div class="bg-surface-container-low rounded-xl px-4 py-2"><div class="text-xl font-bold ${c}">${v}</div><div class="text-xs text-on-surface-variant">${l}</div></div>`;
+  const box=(v,l,c="")=>`<div class="bg-surface-container-low rounded px-4 py-2"><div class="text-xl font-bold ${c}">${v}</div><div class="text-xs text-on-surface-variant">${l}</div></div>`;
   $("sum").innerHTML=box("Неделя "+isoWeek(cur).w,fmt(cur)+" – "+fmt(addD(cur,6)))+box(total,"одобренных заявок")+box(s.pool.length,"нераспределенных претендентов",s.pool.length?"text-primary":"")+box(s.groups.length,"групп создано");
-  $("banner").innerHTML=left<10?`<div class="mt-2 bg-error-container/30 border-l-4 border-error p-container-padding flex items-start gap-4"><span class="material-symbols-outlined text-error">warning</span><div><p class="text-label-md text-on-error-container">${left<0?"Период уже начался":"До начала периода осталось "+left+" дн."}</p><p class="text-on-surface-variant text-sm mt-1">Оповестить претендентов, ТОР и комиссию нужно не позднее чем за 10 дней до аттестации, поэтому сформировать группы в этом периоде не получится. Выберите более поздний период.</p></div></div>`:"";
+  $("banner").innerHTML=left<10?`<div class="mt-2 bg-error-container/30 border-l-4 border-error p-container-padding flex items-start gap-4"><span class="material-symbols-outlined text-error">warning</span><div><p class="text-label-md text-on-error-container">${left<0?"Нарушение 10 дневного срока формирования групп и уведомления":"До начала 10 дневного срока формирования групп и уведомления осталось  "+left+" дн."}</p><p class="text-on-surface-variant text-sm mt-1">Оповестить претендентов, ТОР и комиссию нужно не позднее чем за 10 рабочих дней до аттестации.</p></div></div>`:"";
   renderPool(s);renderGroups(s);
 }
 function renderPool(s){
@@ -259,7 +259,7 @@ function renderPool(s){
     return`<tr class="${sel.has(a.id)?"bg-primary-fixed":"hover:bg-surface-container-low"} border-b border-outline-variant/20 transition-colors"><td class="py-4 pl-1"><input type="checkbox" class="rounded text-primary focus:ring-primary" data-sel="${a.id}" ${sel.has(a.id)?"checked":""} aria-label="Выбрать ${a.name}"></td><td class="py-4 px-2"><div class="text-label-md">${a.name}</div><div class="text-xs text-outline">${a.uun||"ID не присвоен"}${a.carried?' · <span class="text-primary font-bold">перенесен с пред. недели</span>':""}</div></td><td class="py-4 px-2 text-sm text-on-surface-variant">${a.tor}<div class="text-xs text-outline">${a.unit}</div></td><td class="py-4 px-2 text-sm text-on-surface-variant">${a.pos}<div class="text-xs text-outline">${a.kind}</div></td><td class="py-4 px-2">${ex}</td><td class="py-4 px-2 text-sm text-on-surface-variant">${fmt(a.app)}<div class="text-xs text-outline">${pad(a.app.getHours())}:${pad(a.app.getMinutes())}</div>${a.late?'<div class="mt-1 text-[11px] font-bold text-error">менее 20 раб. дн. до периода</div>':""}</td></tr>`}).join(""):`<tr><td colspan="6" class="py-10 text-center text-outline text-sm">${s.pool.length?"Никого не найдено. Измените поиск или категорию.":"Все претенденты периода распределены по группам."}</td></tr>`;
   $("selinfo").textContent="Выбрано: "+sel.size;
   const free=s.groups.filter(g=>g.status==="open").reduce((a,g)=>a+MAX-g.apps.length,0),left=s.pool.filter(a=>!a.late).length;
-  $("warn").innerHTML=left>0&&free===0?`<div class="mx-6 mb-3 p-3 rounded-xl bg-error-container text-on-error-container flex flex-wrap items-center justify-between gap-2 text-sm"><span>В группах периода нет свободных мест. Оставшихся претендентов (${left}) можно перенести в следующий период без подачи повторной заявки.</span><button id="carry" class="px-3 py-1.5 rounded-lg bg-surface-container-lowest font-bold text-xs">Перенести в следующий период</button></div>`:"";
+  $("warn").innerHTML=left>0&&free===0?`<div class="mx-6 mb-3 p-3 rounded bg-error-container/30 text-on-error-container flex flex-wrap items-center justify-between gap-2 text-sm"><span>В группах периода нет свободных мест. Оставшихся претендентов (${left}) можно перенести на следующий период без подачи повторной заявки.</span><button id="carry" class="px-2 py-1 rounded bg-error-container/30  hover:bg-error-container/50 border border-error text-[11px] text-error font-semibold flex items-center gap-1 transition-all">Перенести на следующий период</button></div>`:"";
 }
 const opts=(list,v)=>list.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("");
 const lab=(t,h)=>`<label class="block text-[11px] font-bold uppercase tracking-wider text-outline mb-1">${t}</label>${h}`;
@@ -291,7 +291,7 @@ ${g.status==="done"?`<div class="mb-3 p-3 rounded-xl bg-[#ffa12b]/20 text-sm">П
 <div class="flex flex-wrap gap-2 justify-between">${g.status==="open"?`<button data-add="${i}" ${full?"disabled":""} class="px-4 py-2 rounded-lg bg-surface-container-high font-bold text-label-md disabled:opacity-50 disabled:cursor-not-allowed hover:bg-surface-container-highest">${full?"Группа заполнена":"Добавить выбранных ("+sel.size+")"}</button><button data-form="${i}" class="primary-gradient text-on-primary px-4 py-2 rounded-lg font-bold text-label-md">Сохранить группу</button>`:""}${g.status==="formed"?`<span></span><button data-done="${i}" class="primary-gradient text-on-primary px-4 py-2 rounded-lg font-bold text-label-md">Сформировать группу</button>`:""}</div>
 </div></article>`}).join(""):`<div class="p-8 text-center text-outline text-sm bg-surface-container-lowest rounded-xl">В периоде пока нет групп. Нажмите «Добавить группу».</div>`;
 }
-function newGroup(){const s=st(cur),w=isoWeek(cur);s.n++;s.groups.push({id:`Гр-${w.y}-${w.w}/${s.n}`,form:"Очная",date:iso(addD(cur,1)),time:"10:00",place:"",chair:"",members:[],guests:"",test:"",apps:[],status:"open",err:[]})}
+function newGroup(){const s=st(cur),w=isoWeek(cur);s.n++;s.groups.push({id:`А-${w.y}-${w.w}/${s.n}`,form:"Очная",date:iso(addD(cur,1)),time:"10:00",place:"",chair:"",members:[],guests:"",test:"",apps:[],status:"open",err:[]})}
 function addTo(g,list){let k=0,skip=0;for(const a of list){if(g.apps.length>=MAX)break;if(a.late){skip++;continue}g.apps.push(a);st(cur).pool=st(cur).pool.filter(p=>p!==a);sel.delete(a.id);k++}return[k,skip]}
 document.addEventListener("click",e=>{
   const t=e.target.closest("button")||e.target,s=st(cur),d=t.dataset||{};
@@ -301,7 +301,7 @@ document.addEventListener("click",e=>{
   if(t.id==="prev")setWeek(addD(cur,-7));
   else if(t.id==="next")setWeek(addD(cur,7));
   else if(t.id==="newg"){newGroup();render()}
-  else if(t.id==="auto"){let n=0;for(const g of s.groups.filter(g=>g.status==="open"))n+=addTo(g,[...s.pool].sort(cmp))[0];toast(s.groups.length?`Распределено: ${n}`:"Сначала создайте группу");render()}
+  else if(t.id==="auto"){let n=0;for(const g of s.groups.filter(g=>g.status==="open"))n+=addTo(g,[...s.pool].sort(cmp))[0];toast(s.groups.length?`Распределено: ${n}`:"Сначала добавьте группу");render()}
   else if(t.id==="carry"){const nx=st(addD(cur,7)),mv=s.pool.filter(a=>!a.late);mv.forEach(a=>a.carried=true);nx.pool.push(...mv);s.pool=s.pool.filter(a=>a.late);toast(`Перенесено в неделю ${isoWeek(addD(cur,7)).w}: ${mv.length}`);render()}
   else if(d.tog!==undefined){const g=s.groups[d.tog];g.col=!g.col;render()}
   else if(d.add!==undefined){const g=s.groups[d.add],[k,sk]=addTo(g,s.pool.filter(a=>sel.has(a.id)).sort(cmp));toast(!sel.size&&!k?"Отметьте претендентов в таблице слева":`Добавлено: ${k}${sk?`. Не добавлено (заявка менее чем за 20 раб. дн.): ${sk}`:""}`);render()}
