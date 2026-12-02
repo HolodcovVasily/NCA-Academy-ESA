@@ -101,6 +101,7 @@ body{font-family:Inter,system-ui,sans-serif}
       <button onclick="window.location.href='#'" class="flex bg-primary/10 items-center gap-2 px-4 py-2 text-primary text-[14px] font-bold rounded-md hover:bg-primary hover:text-white transition-all">Управление аттестационными группами</button>
       <button onclick="window.location.href='#'" class="flex items-center gap-2 px-4 py-2  text-primary text-[14px] font-bold rounded-md hover:bg-primary hover:text-white transition-all">Управление экзаменационными группами</button>
     </div>
+    <div id="banner"></div>
     <header class="px-section-gap py-4 bg-surface-container-lowest sticky top-0 z-30">
       <div class="flex flex-wrap justify-between items-center gap-4">
         <h1 class="text-lg font-bold tracking-tighter text-[#001453]">Формирование групп на аттестацию</h1>
@@ -134,7 +135,6 @@ body{font-family:Inter,system-ui,sans-serif}
       </div>
       <div id="sum" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4"></div>
     </header>
-    <div id="banner"></div>
     <div class="flex-1 flex flex-col xl:flex-row xl:overflow-hidden p-container-padding gap-container-padding">
       <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-lowest rounded overflow-hidden">
         <div class="p-6 pb-2">
@@ -274,7 +274,7 @@ function renderGroups(s){
     const seg=v=>`<label class="flex-1 cursor-pointer"><input type="radio" class="sr-only peer" name="f${i}" data-g="${i}" data-f="form" value="${v}" ${g.form===v?"checked":""} ${dis}><span class="block text-center py-2 text-sm font-semibold bg-surface-container-highest peer-checked:bg-primary peer-checked:text-white ${v==="Очная"?"rounded-l-lg":"rounded-r-lg"}">${v}</span></label>`;
     return`<article class="p-5 border-2 border-outline-variant rounded-xl shadow-sm ${g.status==="open"?"bg-surface-container-lowest":"bg-surface-container border-l-4 "+bd}">
 <div class="flex justify-between items-start gap-2 ${g.col?"mb-3":"mb-4"}"><button data-tog="${i}" aria-expanded="${!g.col}" title="${g.col?"Развернуть":"Свернуть"} карточку" class="flex items-start gap-2 text-left flex-1 min-w-0"><span class="material-symbols-outlined text-outline mt-1 pointer-events-none transition-transform ${g.col?"-rotate-90":""}">expand_more</span><span class="pointer-events-none"><span class="block text-headline-md font-bold leading-tight">${g.id}</span></span></button><div class="flex items-center gap-2"><span class="${bg} text-on-primary text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase">${sl}</span>${g.status==="open"&&!g.apps.length?`<button data-del="${i}" class="text-outline hover:text-error" title="Удалить пустую группу"><span class="material-symbols-outlined pointer-events-none">delete</span></button>`:""}</div></div>
-<div class="space-y-2 ${g.col?"":"mb-4"}"><div class="flex justify-between text-[11px] font-bold"><span class="text-on-surface-variant uppercase tracking-wider">Заполняемость</span><span> ${g.apps.length} / ${MAX} чел. </span></div><div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden"><div class="h-full ${full?"bg-error":"bg-primary"}" style="width:${pc}%"></div></div></div>
+<div class="space-y-2 ${g.col?"":"mb-4"}"><div class="flex justify-between text-[11px] font-bold"><span class="text-on-surface-variant uppercase tracking-wider">Заполняемость</span><span> ${g.apps.length} чел. </span></div><div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden"><div class="h-full ${full?"bg-error":"bg-primary"}" style="width:${pc}%"></div></div></div>
 <div class="${g.col?"hidden":""}">
 <div class="grid sm:grid-cols-2 gap-3 mb-3">
 <div>${lab("Форма проведения",`<div class="flex">${seg("Очная")}${seg("Удаленная")}</div>${g.form==="Удаленная"?'<p class="text-xs text-outline mt-1">С видеопрокторингом и аутентификацией</p>':""}`)}</div>
@@ -314,7 +314,7 @@ document.addEventListener("click",e=>{
     const g=s.groups[d.form],er=[];
     if(!g.date)er.push("Укажите дату аттестации.");
     else{const dt=parse(g.date),left=Math.floor((dt-TODAY)/DAY);
-      if(left<10)er.push("❌ Невозможно сформировать группу: до даты аттестации осталось менее 10 дней. Выберите более позднюю дату.");
+      // if(left<10)er.push("❌ Невозможно сформировать группу: до даты аттестации осталось менее 10 дней. Выберите более позднюю дату.");
       if(dt<cur||dt>addD(cur,6))er.push("Дата проведения вне выбранной недели периода.")}
     if(!g.time)er.push("Укажите время проведения.");
     if(!g.place.trim())er.push(g.form==="Очная"?"Укажите адрес проведения.":"Вставьте ссылку.");
