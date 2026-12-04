@@ -1,845 +1,507 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset=utf8>
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
-
-<html lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Академия НКА | ЕСА 2.0 | Протокол аттестации</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "tertiary": "#2d4cba",
-                        "on-surface-variant": "#44474e",
-                        "on-secondary-fixed": "#001453",
-                        "on-tertiary": "#ffffff",
-                        "tertiary-fixed-dim": "#b8c4ff",
-                        "surface-bright": "#f7f9fb",
-                        "on-surface": "#191c1e",
-                        "on-secondary-container": "#384785",
-                        "on-tertiary-container": "#f2f1ff",
-                        "secondary": "#4b5b9a",
-                        "on-primary-fixed": "#00164f",
-                        "error": "#ba1a1a",
-                        "surface-container-lowest": "#ffffff",
-                        "surface-tint": "#3755c3",
-                        "surface-container-highest": "#e0e3e5",
-                        "inverse-surface": "#2d3133",
-                        "inverse-on-surface": "#eff1f3",
-                        "tertiary-container": "#4966d4",
-                        "surface-dim": "#d8dadc",
-                        "secondary-fixed": "#dde1ff",
-                        "primary-fixed": "#dce1ff",
-                        "on-tertiary-fixed": "#001453",
-                        "surface-container-low": "#f2f4f6",
-                        "surface-container-high": "#e6e8ea",
-                        "outline-variant": "#c6c6cd",
-                        "on-secondary": "#ffffff",
-                        "on-background": "#191c1e",
-                        "surface": "#f7f9fb",
-                        "surface-variant": "#e0e3e5",
-                        "error-container": "#ffdad6",
-                        "outline": "#757683",
-                        "on-primary-fixed-variant": "#214098",
-                        "secondary-container": "#a9b8fe",
-                        "surface-container": "#eceef0",
-                        "on-tertiary-fixed-variant": "#173baa",
-                        "on-error-container": "#93000a",
-                        "on-error": "#ffffff",
-                        "inverse-primary": "#b6c4ff",
-                        "tertiary-fixed": "#dde1ff",
-                        "background": "#f7f9fb",
-                        "primary-fixed-dim": "#b6c4ff",
-                        "on-primary-container": "#f1f1ff",
-                        "on-primary": "#ffffff",
-                        "primary-container": "#4e69c3",
-                        "primary": "#3450a9",
-                        "secondary-fixed-dim": "#b8c4ff",
-                        "on-secondary-fixed-variant": "#334380"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.125rem",
-                        "lg": "0.25rem",
-                        "xl": "0.5rem",
-                        "full": "0.75rem"
-                    },
-                    "spacing": {
-                        "module-gap": "24px",
-                        "container-padding": "16px",
-                        "section-gap": "32px",
-                        "base": "8px"
-                    },
-                    "fontFamily": {
-                        "label-sm": ["Inter"],
-                        "headline-md": ["Inter"],
-                        "label-md": ["Inter"],
-                        "display-lg": ["Inter"],
-                        "body-md": ["Inter"]
-                    },
-                    "fontSize": {
-                        "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
-                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
-                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
-                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
-                        "body-md": ["16px", {"lineHeight": "25.6px", "fontWeight": "400"}]
-                    }
-                }
-            }
-        }
+<html class="light" lang="ru">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Формирование групп</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config={
+            theme:{
+                extend:{
+                    colors:{
+                        "outline-variant":"#c6c6cd",
+                        "background":"#f7f9fb",
+                        "secondary":"#4b5b9a",
+                        "error-container":"#ffdad6",
+                        "surface-container-low":"#f2f4f6",
+                        "on-surface":"#191c1e",
+                        "surface-tint":"#3755c3",
+                        "surface-container-lowest":"#ffffff",
+                        "error":"#ba1a1a",
+                        "on-error-container":"#93000a",
+                        "surface-container-high":"#e6e8ea",
+                        "surface-container-highest":"#e0e3e5",
+                        "on-surface-variant":"#44474e",
+                        "on-primary":"#ffffff",
+                        "surface-container":"#eceef0",
+                        "primary-container":"#4e69c3",
+                        "primary-fixed":"#dce1ff",
+                        "inverse-on-surface":"#eff1f3",
+                        "inverse-surface":"#2d3133",
+                        "on-background":"#191c1e",
+                        "surface-variant":"#e0e3e5",
+                        "surface-bright":"#f7f9fb",
+                        "primary":"#3450a9",
+                        "outline":"#757683"},
+                    borderRadius:{
+                        DEFAULT:"0.125rem",
+                        lg:"0.25rem",
+                        xl:"0.5rem",
+                        full:"0.75rem"},
+                    spacing:{
+                        "section-gap":"32px",
+                        "container-padding":"16px",
+                        "module-gap":"24px"},
+                    fontFamily:{
+                        sans:["Inter"]},
+                    fontSize:{
+                        "label-md":["14px",
+                            {lineHeight:"20px",
+                                letterSpacing:"0.02em",
+                                fontWeight:"600"}],
+                        "headline-md":["24px",
+                            {lineHeight:"32px",
+                                fontWeight:"600"}],
+                        "label-sm":["11px",
+                            {lineHeight:"16px",
+                                letterSpacing:"0.05em",
+                                fontWeight:"700"}
+                        ]}}}}
     </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .primary-gradient {
-            background: linear-gradient(135deg, #3755c3 0%, #001453 100%);
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f2f4f6;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #c6c6cd;
-            border-radius: 10px;
-        }
-        .table-shadow-inset {
-            box-shadow: inset -20px 0 20px -20px rgba(0,0,0,0.1);
-        }
+    <style>
+        body{font-family:Inter,system-ui,sans-serif}
+        .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
+        .primary-gradient{background:linear-gradient(135deg,#3755c3 0%,#001453 100%)}
+        .ghost-border{outline:1px solid rgba(198,198,205,.3)}
+        .cs::-webkit-scrollbar{width:4px;height:4px}.cs::-webkit-scrollbar-thumb{background:#c6c6cd;border-radius:10px}
+        .inp{width:100%;padding:8px 12px;background:#e0e3e5;border:0;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;font-size:14px;color:#191c1e}
+        .inp:focus{background:#fff;border-bottom-color:#3755c3;box-shadow:none;outline:none}
+        .inp:disabled{opacity:.6}
     </style>
 </head>
-<body class="bg-surface-container-low font-body-md text-on-surface antialiased min-h-screen">
-<!-- Top Navigation Shell -->
-<header class="bg-surface-container-lowest flex justify-between items-center w-full px-12 py-4 h-20 sticky top-0 z-40">
-<div class="text-xl font-bold tracking-tighter text-on-surface uppercase">Академия НКА</div>
-<div class="flex items-center gap-4">
-<!--<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low transition-all rounded-full cursor-pointer" data-icon="lock">lock</span>-->
-<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low transition-all rounded-full cursor-pointer" data-icon="notifications">notifications</span>
-<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low transition-all rounded-full cursor-pointer" data-icon="settings">settings</span>
-<div class="h-10 w-10 rounded-full bg-surface-container overflow-hidden ml-4 ring-2 ring-white">
-<img alt="Administrator Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6NSyqnCa5ZNsW4b75CuTSE7TqvWk6U8t2sJbqcUGVzx1pdc_zPr7eHW8t4JoVufZpghq_z6hj1yN7-tI50dPNjlowxBpg5eIuGHA3c9K4qtk9SllUwgXnFBCgonJuNwkpdBXO7i-RwWkkhb3ptlSYfvJDFjWubC-P7sjEoGSXfjMTfj24ZsUK8PYIuk2iThFzt_BBiip30THFxtCtrOOY3OLKk-qGUG-af9siv8Kie9rI96z8dYa8GYNRWmhI5XF8w0CJLw581pbV"/>
-</div>
-</div>
+<body class="bg-background text-on-background overflow-hidden">
+<header class="h-14 bg-surface-container-lowest flex items-center justify-between px-6 z-20 relative">
+    <h1 class="text-xl font-black text-[#001453]">НКА Академия | Аттестация</h1>
+    <div class="flex items-center gap-2">
+        <div class="text-right"><p class="text-xs font-semibold">Администратор СА</p><p class="text-[10px] text-slate-500">Давыдович Ю.В.</p></div>
+        <div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-primary">person</span></div>
+    </div>
 </header>
-<!-- Side Navigation Shell -->
-<aside class="hidden xl:flex flex-col h-screen w-64 fixed left-0 top-20 bg-surface-container-low py-8 space-y-2 z-30">
-<div class="px-8 pb-6">
-<div class="font-semibold text-on-surface text-label-md">Администратор СА</div>
-<div class="text-xs text-on-surface-variant">Члены аттестационной комиссии</div>
-</div>
-<div class="flex flex-col space-y-1">
-<a class="text-on-surface-variant pl-8 py-3 hover:text-on-surface hover:bg-surface-container-high transition-all" href="../../3_Управление%20группами%20на%20аттестацию/Аттестация.html">
-<span class="material-symbols-outlined align-middle mr-3 text-xl" data-icon="dashboard">dashboard</span>Аттестация
-            </a>
-<a class="bg-surface-container-lowest text-primary font-semibold rounded-l-lg ml-4 pl-4 py-3 transition-all" href="#">
-<span class="material-symbols-outlined align-middle mr-3 text-xl" data-icon="verified_user">verified_user</span>Протокол
-            </a>
-</div>
-    <!-- Global Action Bar (Floating) -->
-<!--        <button class="bg-on-surface text-white px-4 py-2 rounded-full font-label-md flex items-center gap-2 hover:bg-on-surface-variant transition-all shadow-lg ml-8">-->
-<!--        <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-<!--            Сгенерировать протокол-->
-<!--        </button>-->
-        <div class="w-[1px] h-10 bg-surface-container-low"></div>
-        <button class="bg-surface-container-lowest text-on-surface px-6 py-3 rounded-full font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all">
-            <span class="material-symbols-outlined" data-icon="print">print</span>
-            Распечатать список
-        </button>
-<!--        <button class="bg-surface-container-lowest text-on-surface px-6 py-3 rounded-full font-label-md flex items-center gap-2 hover:bg-surface-container-low transition-all">-->
-<!--            <span class="material-symbols-outlined" data-icon="share">share</span>-->
-<!--            Отправить протокол-->
-<!--        </button>-->
-</aside>
-<!-- Main Content Area -->
-<main class="xl:ml-64 mr-[20px] p-12 space-y-section-gap">
-<!-- Header & Top Actions -->
-<div class="flex justify-between items-end">
-<div class="space-y-1">
-<!--<h1 class="font-display-lg text-display-lg text-on-surface">Протокол аттестации</h1>-->
-<!--<p class="text-on-surface-variant font-label-md uppercase tracking-wider">Группа: №09_24_06.05.2026</p>-->
-<!--    <p class="text-on-surface-variant font-label-md uppercase tracking-wider">Тест: Аттестация специалистов по ТИ 22.04.2026</p>-->
-    <div class="flex items-center gap-4">
-        <h1 class="font-display-lg text-headline-md text-on-surface">Группа № А-10-06.2026</h1>
-        <span class="px-3 py-1 bg-[#4e69c3]  text-white font-label-sm rounded-full tracking-widest">ОТКРЫТА</span>
-    </div>
-</div>
-<div class="flex gap-4">
-<button  title="При нажатии отображается уточнение о необходимости активирования теста" class="bg-green-500 text-white font-label-md px-8 py-3 rounded-xl flex items-center gap-2 shadow-sm transition-transform active:scale-95">
-<span  class="material-symbols-outlined" data-icon="play_arrow">play_arrow</span>
-                   Тест активирован
+<div class="flex h-[calc(100vh-56px)] overflow-hidden">
+    <aside class="hidden md:flex flex-col py-section-gap px-container-padding w-72 flex-shrink-0 z-10 relative bg-background after:content-[''] after:absolute after:right-0 after:top-0 after:bottom-0 after:w-px after:bg-outline-variant/30">
+        <div class="space-y-1 text-sm">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition" href="../../1_Главная%20страница%20НКА%20Академия/2_Главная_страница.html"><span class="material-symbols-outlined">database</span><span>На главную</span></a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition" href="./План-график/План-график.html"><span class="material-symbols-outlined">calendar_month</span><span>Управление претендентами</span><span class="px-1.5 bg-primary/10 text-primary rounded-full text-[13px] font-bold">5</span></a>
+            <a class="flex items-center gap-3 px-4 py-3 text-[#4e69c3] bg-white font-bold" href="#"><span class="material-symbols-outlined">badge</span><span>Аттестация</span></a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition" href="../2_Управление%20тестами/Управление%20тестами%202.html"><span class="material-symbols-outlined">fact_check</span><span>Управление тестами</span></a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition" href="#"><span class="material-symbols-outlined">menu_book</span><span>База знаний</span></a>
+        </div>
+    </aside>
+    <main class="flex-1 overflow-y-auto cs bg-surface-bright flex flex-col">
+        <div class="flex gap-3 border-b border-outline-variant/15">
+            <button onclick="window.location.href='#'" class="flex bg-primary/10 items-center gap-2 px-4 py-2 text-primary text-[14px] font-bold rounded-md hover:bg-primary hover:text-white transition-all">Управление аттестационными группами</button>
+            <button onclick="window.location.href='#'" class="flex items-center gap-2 px-4 py-2  text-primary text-[14px] font-bold rounded-md hover:bg-primary hover:text-white transition-all">Управление экзаменационными группами</button>
+        </div>
+        <div id="banner"></div>
+        <header class="px-section-gap py-4 bg-surface-container-lowest sticky top-0 z-30">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+                <h1 class="text-lg font-bold tracking-tighter text-[#001453]">Формирование групп на аттестацию</h1>
+                <div class="flex items-center gap-2">
+                    <button id="prev" class="p-2 rounded-full hover:bg-surface-container" title="Предыдущий период">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <div class="relative">
+                        <button id="pill" class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded hover:bg-surface-container transition-colors">
+                            <!--              <span class="w-2 h-2 bg-surface-tint rounded-full animate-pulse"></span>-->
+                            <span id="plabel" class="text-label-md font-semibold"></span>
+                            <span class="material-symbols-outlined text-[18px]">expand_more</span>
+                        </button>
+                        <div id="drop" class="hidden absolute right-0 top-full mt-2 w-72 bg-surface-container rounded shadow-xl z-[100] border border-outline-variant/30">
+                            <div class="p-3 flex gap-2 border-b border-outline-variant/30">
+                                <select id="yr" class="inp" aria-label="Год"></select>
+                                <select id="mo" class="inp" aria-label="Месяц"></select>
+                            </div>
+                            <div id="wks" class="flex flex-col py-2 max-h-60 overflow-y-auto cs"></div>
+                        </div>
+                    </div>
+                    <button id="next" class="p-2 rounded-full hover:bg-surface-container" title="Следующий период">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <button onclick="window.location.href='./Результаты за период/Результаты.html'" class="px-4 py-2 text-sm font-semibold border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all">
+                    <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+                    <!--        <span class="material-symbols-outlined" data-icon="picture_as_pdf">print</span>-->
+                    Результаты за период
                 </button>
-</div>
-<!--    <button onclick="window.location.href='../../3_Управление группами на аттестацию/Аттестация_new.html'" class="text-on-surface hover:text-white transition-colors">-->
-<!--        <span class="material-symbols-outlined" data-icon="close">close</span>-->
-<!--    </button>-->
-</div>
-    <section class="bg-surface-container-lowest p-8 rounded-xl signature-bg relative overflow-hidden">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-y-6 gap-x-6 relative z-10">
-            <div>
-                <p class="text-label-sm text-slate-400 uppercase mb-1">Дата аттестации</p>
-                <p class="font-label-md text-on-surface">12 июня 2026</p>
             </div>
-            <div>
-                <p class="text-label-sm text-slate-400 uppercase mb-1">Время проведения</p>
-                <p class="font-label-md text-on-surface">09:00 – 11:00</p>
-            </div>
-            <div>
-                <p class="text-label-sm text-slate-400 uppercase mb-1">Местоположение</p>
-                <p class="font-label-md text-on-surface flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px] text-slate-400" data-icon="location_on">location_on</span>
-                    Учебный центр. Аудитория 8
-                </p>
-            </div>
-<!--            <div class="md:col-span-2 p-6 bg-surface-container rounded-lg border-l-4 border-primary">-->
-            <div>
-                <p class="text-label-sm text-slate-400 uppercase mb-1">Комиссия аттестации</p>
-                <div class="space-y-3">
-                    <div class="font-label-md text-on-surface">
-                        <span class="font-semibold text-on-surface">Председатель АК: </span> Дубков А.В.
+            <div id="sum" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4"></div>
+        </header>
+        <div class="flex-1 flex flex-col xl:flex-row xl:overflow-hidden p-container-padding gap-container-padding">
+            <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-lowest rounded overflow-hidden">
+                <div class="p-6 pb-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-headline-md font-bold">Нераспределенные претенденты периода</h2>
+                        <span id="selinfo" class="text-xs font-bold bg-surface-container-high text-on-surface px-2 py-1 rounded"></span>
                     </div>
-                    <div class="h-[1px] bg-slate-200"></div>
-                    <div class="font-label-md text-on-surface">
-                        <span class="font-semibold text-on-surface">Члены АК:</span> Петров П.П., Сидоров С.С.
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input id="q2" class="w-full pl-9 pr-4 py-2 bg-brand-lowest text-xs border-none rounded-md ring-1 ring-slate-200 focus:ring-brand-primary" placeholder="Поиск по ФИО..." type="text">
+                        </div>
+                        <select id="cat" class="px-3 py-2 bg-brand-lowest text-xs border-none rounded-md ring-1 ring-slate-200 focus:ring-brand-primary appearance-none text-slate-600" aria-label="Категория">
+                            <option value="">Все категории</option>
+                            <option>Специалист по ТИ</option>
+                            <option>Стажер</option>
+                        </select>
                     </div>
                 </div>
-            </div>
-            <div>
-<!--            <div class="md:col-span-2 p-6 bg-surface-container rounded-lg">-->
-                <p class="text-label-sm text-slate-400 uppercase mb-1">Детали тестирования</p>
-                <div class="space-y-4">
-                    <div>
-                        <p class="text-[10px] text-slate-400 uppercase">Тип</p>
-                        <p class="text-label-md font-bold">Аттестационное тестирование</p>
+                <div id="warn"></div>
+                <div class="flex-1 overflow-auto cs px-6 pb-4">
+                    <table class="w-full text-left min-w-[640px]">
+                        <thead>
+                        <tr class="text-[11px] font-bold text-outline uppercase tracking-widest border-b border-outline-variant/30">
+                            <th class="pb-3 w-8"></th>
+                            <th class="pb-3">ФИО претендента</th>
+                            <th class="pb-3">Организация</th>
+                            <th class="pb-3">Должность</th>
+                            <th class="pb-3">Срок аттестации</th>
+                            <th class="pb-3">Заявка</th>
+                        </tr>
+                        </thead>
+                        <tbody id="pool"></tbody>
+                    </table>
+                </div>
+                <p class="px-6 pb-4 text-xs text-outline">Порядок: сначала истекший срок, затем более ранний срок, при равенстве — более ранняя заявка.</p>
+            </section>
+            <section class="xl:w-1/2 min-w-0 flex flex-col bg-surface-container-low rounded xl:overflow-auto cs">
+                <div class="p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <h2 class="text-headline-md font-bold">Аттестационные группы периода</h2>
+                        <div class="flex gap-2">
+                            <button id="auto" class="px-6 py-4 text-sm font-semibold border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                <span class="material-symbols-outlined text-[18px]">bolt</span>Автораспределение
+                            </button>
+                            <button id="newg" class="primary-gradient text-on-primary w-full  py-4 px-6 rounded-lg font-label-md text-label-md flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                                <span class="material-symbols-outlined text-[18px]">add</span>Добавить группу
+                            </button>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-[10px] text-slate-400 uppercase">Назначенный тест</p>
-                        <p class="text-label-md flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary text-[18px]" data-icon="description">description</span>
-                            Аттестация специалистов по ТИ 22.04.2026
-                        </p>
+                    <div id="groups" class="space-y-4"></div>
+                </div>
+                <!--        <div class="flex flex-wrap gap-6 px-6 pb-6 mt-auto">-->
+                <!--          <div class="flex items-center gap-2">-->
+                <!--            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>-->
+                <!--            <span class="text-xs font-bold text-outline">Открыта</span>-->
+                <!--          </div>-->
+                <!--          <div class="flex items-center gap-2">-->
+                <!--            <span class="w-3 h-3 rounded-full bg-[#4e69c3]"></span>-->
+                <!--            <span class="text-xs font-bold text-outline">Сформирована</span>-->
+                <!--          </div>-->
+                <!--          <div class="flex items-center gap-2">-->
+                <!--            <span class="w-3 h-3 rounded-full bg-[#ffa12b]"></span>-->
+                <!--            <span class="text-xs font-bold text-outline">Аттестация проведена</span>-->
+                <!--          </div>-->
+                <!--          <div class="flex items-center gap-2">-->
+                <!--            <span class="w-3 h-3 rounded-full bg-[#a10f0f]"></span>-->
+                <!--            <span class="text-xs font-bold text-outline">Апелляция</span>-->
+                <!--          </div>-->
+                <!--          <div class="flex items-center gap-2">-->
+                <!--            <span class="w-3 h-3 rounded-full bg-slate-400"></span>-->
+                <!--            <span class="text-xs font-bold text-outline">Закрыта</span>-->
+                <!--          </div>-->
+                <!--        </div>-->
+            </section>
+        </div>
+    </main>
+</div>
+</div>
+
+
+
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm transition-opacity" id="modal-add-candidate">
+    <div class="bg-surface-container-low w-full max-w-[1600px] h-[95vh] overflow-hidden rounded-xl shadow-2xl flex flex-col">
+        <!-- Modal Header -->
+        <div class="px-section-gap py-module-gap flex justify-between items-center bg-surface-container-lowest border-b-2 border-surface-container-low">
+            <header class="px-section-gap py-4 bg-surface-container-lowest sticky top-0 z-30">
+                <div class="flex flex-wrap justify-between items-center gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <a href="#" class="p-2 rounded-full hover:bg-surface-container" title="К группам периода">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </a>
+                        <div class="min-w-0">
+                            <h1 class="text-headline-md font-bold flex items-center gap-2 flex-wrap">
+                                Протокол аттестации группы:
+                                <span id="gid"></span>
+                            </h1>
+                            <p id="gweek" class="text-xs text-outline"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span id="gst" class="text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary"></span>
+                        <label class="flex items-center gap-2 text-xs text-outline">Роль (демо)
+                            <select id="role" class="inp !w-auto !py-1">
+                                <option value="chair">Председатель (или заместитель)</option>
+                                <option value="sec">Секретарь АК</option>
+                                <option value="admin">Администратор СА</option>
+                            </select>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-outline">Сегодня (демо)<input type="date" id="demo" class="inp !w-auto !py-1"></label>
                     </div>
                 </div>
-            </div>
+            </header>
         </div>
-    </section>
-<!-- Group Summary Panel -->
-<section class="grid grid-cols-5 gap-module-gap">
-<div class="col-span-1 bg-surface-container-lowest p-8 rounded-xl space-y-4">
-<!--<span class="text-label-sm uppercase text-on-surface-variant opacity-60">Сведения о группе</span>-->
-<!--    <span class="text-label-sm uppercase text-on-surface-variant opacity-60">Дата аттестации</span>-->
-<!--    <span class="text-on-surface-variant font-label-md">25.04.2026</span>-->
-<div class="flex items-baseline gap-4">
-<span class="text-5xl font-extrabold text-on-surface tracking-tighter">25</span>
-<span class="text-on-surface-variant font-label-md">Претендентов</span>
-</div>
-<div class="flex gap-6 pt-4 border-t border-surface-container-low">
-<div>
-<div class="text-2xl font-bold text-on-surface">18</div>
-<div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Явилось</div>
-</div>
-<div>
-<div class="text-2xl font-bold text-error">07</div>
-<div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Не явилось</div>
-</div>
+        <!-- Modal Content (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-4">
+            <main class="flex-1 overflow-y-auto cs bg-surface-bright flex flex-col">
 
-</div>
-</div>
-<div class="col-span-2 bg-surface-container-lowest p-8 rounded-xl space-y-4">
-<span class="text-label-sm uppercase text-on-surface-variant opacity-60">Статистика по группе</span>
-<div class="flex items-baseline gap-4">
-<span class="text-5xl font-extrabold text-tertiary tracking-tighter">83</span>
-<span class="text-on-surface-variant font-label-md">Всего аттестовано, %</span>
-</div>
-<div class="flex gap-6 pt-4 border-t border-surface-container-low">
-<div>
-<div class="text-2xl font-bold text-on-surface">15</div>
-<div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Аттестовано</div>
-</div>
-<div>
-<div class="text-2xl font-bold text-on-surface-variant">03</div>
-<div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Не аттестовано</div>
-</div>
-    <div>
-        <div class="text-2xl font-bold text-error">2</div>
-        <div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Апелляции</div>
-    </div>
-    <div>
-        <div class="text-2xl font-bold text-error">0</div>
-        <div class="text-[10px] uppercase text-on-surface-variant tracking-widest">Нарушения</div>
-    </div>
-</div>
-</div>
-<div class="col-span-2 bg-primary-container p-8 rounded-xl flex justify-between overflow-hidden relative">
-<div class="z-10">
-<span class="text-label-sm uppercase text-white/70">Процесс аттестации</span>
-<div class="text-xl font-bold text-white mt-2">В процессе: 2</div>
-    <div class="text-xl font-bold text-white mt-2">Завершили: 16</div>
-</div>
-    <div class="flex flex-col">
-        <button onclick="window.location.href='../../3_Управление группами на аттестацию/Аттестация.html'" class="z-10 bg-on-surface text-white px-4 py-2 rounded-full font-label-md px-4 py-2 rounded-lg self-start mt-4 transition-colors">
-            Подписать документы
-        </button>
-        <button onclick="window.location.href='../../3_Управление группами на аттестацию/Аттестация.html'" class="z-10 bg-white/10 hover:bg-white/20 text-white font-label-md px-4 py-2 rounded-lg self-start mt-4 transition-colors">
-            Завершить аттестацию
-        </button>
-    </div>
-
-<div class="absolute -right-10 -bottom-10 opacity-10">
-<span class="material-symbols-outlined text-[180px]" data-icon="verified">verified</span>
-</div>
-</div>
-    <div class="col-span-2 bg-red-400 p-8 rounded-xl flex justify-between overflow-hidden relative">
-        <div class="z-10">
-            <span class="text-label-sm uppercase text-white/70">Процесс аппеляции</span>
-            <div class="text-xl font-bold text-white mt-2">Апелляций: 2</div>
-            <div class="text-xl font-bold text-white mt-2">Принято решений: 2</div>
-        </div>
-        <div class="flex flex-col">
-            <button onclick="window.location.href='../../3_Управление группами на аттестацию/Аттестация.html'" class="z-10 bg-on-surface text-white px-4 py-2 rounded-full font-label-md px-4 py-2 rounded-lg self-start mt-4 transition-colors">
-                Подписать документы
-            </button>
-            <button onclick="window.location.href='../../3_Управление группами на аттестацию/Аттестация.html'" class="z-10 bg-white/10 hover:bg-white/20 text-white font-label-md px-4 py-2 rounded-lg self-start mt-4 transition-colors">
-                Завершить апелляцию
-            </button>
-        </div>
-
-        <div class="absolute -right-10 -bottom-10 opacity-10">
-            <span class="material-symbols-outlined text-[180px]" data-icon="verified">verified</span>
+                <div class="p-container-padding space-y-container-padding">
+                    <section class="bg-surface-container-lowest rounded-xl p-4">
+                        <ol id="steps" class="flex flex-wrap gap-x-2 gap-y-2 items-center text-xs font-bold"></ol>
+                    </section>
+                    <section class="bg-surface-container-lowest rounded-xl p-6 border-2 border-outline-variant/60">
+                        <div class="flex items-center gap-2 mb-4">
+<!--                            <span class="material-symbols-outlined text-primary">settings</span>-->
+                            <h2 class="text-headline-md font-bold">Параметры и состав комиссии</h2>
+                        </div>
+                        <div id="params" class="grid md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-3 text-sm mb-4"></div>
+                        <div id="info"></div>
+                        <div id="hbtn" class="flex flex-wrap gap-2 pt-2"></div>
+                    </section>
+                    <section class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-headline-md font-bold">Статистика группы</h2>
+                        </div>
+                        <div id="stats" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
+                        </div>
+                    </section>
+                    <section class="bg-surface-container-lowest rounded-xl overflow-hidden">
+                        <div class="p-6 pb-3">
+                            <div class="flex items-center gap-2 mb-4">
+<!--                                <span class="material-symbols-outlined text-primary">checklist</span>-->
+                                <h2 class="text-headline-md font-bold">Список претендентов группы</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <div class="relative flex-1 min-w-[220px]">
+<!--                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>-->
+                                    <input id="q" class="inp pl-11 py-3" placeholder="Поиск по ФИО..." type="text">
+                                </div>
+                                <select id="fs" class="inp !w-auto" aria-label="Фильтр по статусу">
+                                    <option value="">Все статусы</option>
+                                    <option value="none">Не приступал</option>
+                                    <option value="testing">В процессе</option>
+                                    <option value="review">На проверке</option>
+                                    <option value="ok">Аттестован</option>
+                                    <option value="fail">Не аттестован / отстранен</option>
+                                    <option value="absent">Неявка / отказ</option>
+                                    <option value="appeal">Подана апелляция</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-auto cs px-6 pb-4">
+                            <table class="w-full text-left min-w-[920px]">
+                                <thead>
+                                <tr class="text-[11px] font-bold text-outline uppercase tracking-widest border-b border-outline-variant/30">
+                                    <th class="pb-3 text-center">ФИО претендента</th>
+                                    <th class="pb-3 text-center">Должность</th>
+                                    <th class="pb-3 text-center w-[200px]">Организация</th>
+                                    <th class="pb-3 text-center">Тестирование</th>
+                                    <th class="pb-3 text-center">Характеристика</th>
+                                    <th class="pb-3 text-center">Критерий качества</th>
+                                    <th class="pb-3 text-center">Собеседование</th>
+                                    <th class="pb-3 text-center">Решение АК</th>
+                                    <th class="pb-3 text-right">Действия</th>
+                                </tr>
+                                </thead>
+                                <tbody id="rows"></tbody>
+                            </table>
+                        </div>
+                        <div class="flex flex-wrap gap-x-5 gap-y-2 px-6 pb-5 text-xs font-bold text-outline" id="legend"></div>
+                    </section>
+                    <section class="rounded-xl p-4 border-2 border-dashed border-outline-variant">
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-outline mb-3">Демо-панель: события из других систем (в продукте их нет)</p>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <button id="dEnd" class="px-4 py-2 rounded-lg bg-surface-container-high font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed">Завершить тестирование (эмуляция)</button>
+                            <span class="text-xs text-outline">Тест считается автоматически, когда претендент ответил на все вопросы или вышло время.</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 items-center mt-3">
+                            <select id="dApc" class="inp !w-auto" style="min-width:14rem"></select>
+                            <button id="dApp" class="px-4 py-2 rounded-lg bg-surface-container-high font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed">Подать апелляцию из ЛК</button>
+                            <button id="d10" class="px-4 py-2 rounded-lg bg-surface-container-high font-bold text-label-md">Сдвинуть дату на +10 дней</button>
+                        </div>
+                    </section>
+                </div>
+            </main>
         </div>
     </div>
-</section>
-<!-- Main Candidate Table with Horizontal Scrolling -->
-<section class="bg-surface-container-lowest rounded-xl overflow-hidden">
-<div class="px-4 py-2 border-b border-surface-container-low flex justify-between items-center bg-surface-container-lowest">
-<h3 class="font-headline-md text-on-surface">Список Претендентов</h3>
-<div class="flex items-center gap-4">
-<div class="bg-surface-container-low px-4 py-2 rounded-xl flex items-center gap-3">
-<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-sm w-48" placeholder="Поиск претендента..." type="text"/>
 </div>
-</div>
-</div>
-<div class="overflow-x-auto table-shadow-inset">
-<table class="w-full text-left border-collapse">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase">
-<!--    <th class="px-4 py-4 font-bold text-center">Ознакомлен</th>-->
-    <th class="px-1 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-        <span class="">Ознакомлен</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-    <th class="px-1 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">Апелляция</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">ФИО</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">Должность</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Стаж</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-    <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-        <span class="">Место работы</span>
-        <span class="material-symbols-outlined text-sm">unfold_more</span>
-    </div>
-</th>
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--    <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--        <span class="">Образование</span>-->
-<!--        <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--    </div>-->
-<!--</th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Характеристика</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Проверка</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Повышение квалификации</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Тестирование</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Дата аттестации</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-<!--    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">-->
-<!--        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">-->
-<!--            <span class="">Собеседование</span>-->
-<!--            <span class="material-symbols-outlined text-sm">unfold_more</span>-->
-<!--        </div>-->
-<!--    </th>-->
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">Результат</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">Решение АтК</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-    <th class="px-4 py-4 font-bold sticky bg-surface-container-low z-20 w-[80px] text-center">
-        <div class="flex items-center justify-center gap-1 cursor-pointer hover:text-primary transition-colors">
-            <span class="">Решение АпК</span>
-            <span class="material-symbols-outlined text-sm">unfold_more</span>
-        </div>
-    </th>
-</tr>
-</thead>
-<tbody class="divide-y divide-surface-container-low">
-<!-- Row 1: Detailed Entry -->
-<tr  class=" bg-green-100 hover:bg-green-200 transition-colors">
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="material-symbols-outlined text-green-500" title="Ознакомлен">check_circle</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-    <td class="px-4 py-2 sticky left-0 z-10">
-<div onclick="window.location.href='./Протокол_Претендент.html'" class="flex items-center gap-4">
-<div  class="font-semibold text-on-surface">Иванов Алексей Иванович</div>
-</div>
-</td>
-<td class="px-4 py-2">
-<div class="text-sm font-medium">Специалист по ТИ</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--<div class="text-sm">12.2</div>-->
-<!--</td>-->
-<td class="px-4 py-2">
-<div class="text-sm">Минское городское Агентство</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-<!--        </div>-->
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center">-->
-<!--<button class="p-2 hover:bg-surface-container rounded-lg text-primary" title="Скачать характеристику">-->
-<!--    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">1</span>-->
-<!--<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-<!--</button>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Оценка</span>-->
-<!--    </div>-->
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center font-bold text-on-surface">38/40</td>-->
-<!--<td class="px-4 py-2 text-sm">24.04.2026</td>-->
-<!--<td class="px-4 py-2">-->
-<!--<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--</td>-->
-<td class="px-4 py-2 text-center font-extrabold text-primary">12</td>
-<td class="px-4 py-2">
-<div class="text-xs font-bold text-tertiary">Аттестован, рекомендовано присвоение категории</div>
-</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 2 -->
-<tr class="bg-green-100 hover:bg-green-200 transition-colors">
-    <td class="px-4 py-2  text-center">
-        <span class="material-symbols-outlined text-outline" title="В процессе">pending</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-<td class="px-4 py-2 sticky left-0 z-10">
-<div class="flex items-center gap-4">
-<div class="font-semibold text-on-surface">Иванова Татьяна Васильевна</div>
-</div>
-</td>
-<td class="px-4 py-2">
-<div class="text-sm font-medium">Специалист по ТИ</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--<div class="text-sm">8.5</div>-->
-<!--</td>-->
-<td class="px-4 py-2">
-<div class="text-sm">Гродненское Агентство</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-<!--    </div>-->
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center">-->
-<!--<button class="p-2 hover:bg-surface-container rounded-lg text-primary" title="Скачать характеристику">-->
-<!--    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--<span class="material-symbols-outlined" data-icon="description">description</span>-->
-<!--</button>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Оценка</span>-->
-<!--    </div>-->
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center font-bold text-on-surface">36/40</td>-->
-<!--<td class="px-4 py-2 text-sm">24.04.2026</td>-->
-<!--<td class="px-4 py-2">-->
-<!--<span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-<!--</td>-->
-<td class="px-4 py-2 text-center font-extrabold text-primary">10</td>
-<td class="px-4 py-2">
-<div class="text-xs font-bold text-on-surface-variant">Аттестован</div>
-</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 3 -->
-<tr class="bg-red-100 hover:bg-red-200 transition-colors">
-    <td class="px-4 py-2 text-center">
-        <span class="material-symbols-outlined text-outline" title="В процессе">pending</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-<td class="px-4 py-2 sticky left-0 z-10">
-<div class="flex items-center gap-4">
-<div class="font-semibold text-on-surface">Сидоров Дмитрий Иванович</div>
-</div>
-</td>
-<td class="px-4 py-2">
-<div class="text-sm font-medium">Начальник отдела</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--<div class="text-sm">15.9</div>-->
-<!--</td>-->
-<td class="px-4 py-2">
-<div class="text-sm">Национальное кадастровое агентство</div>
-</td>
-<!--<td class="px-4 py-2">-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-<!--    </div>-->
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center">-->
-<!--<button class="p-2 hover:bg-surface-container rounded-lg text-primary opacity-50" disabled="">-->
-<!--    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-<!--</button>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded-full uppercase">-1</span>-->
-<!--</td>-->
-<!--<td class="px-4 py-2">-->
-<!--&lt;!&ndash;<div class="text-[11px] text-on-surface-variant italic">где, номер документа, дата его выдачи, наименование курсов, оценка</div>&ndash;&gt;-->
-<!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--        <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-<!--        <span class="text-on-surface-variant italic">Оценка</span>-->
-<!--    </div>-->
+<div id="toast" role="status" class="fixed left-1/2 -translate-x-1/2 bottom-6 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-xl text-sm opacity-0 pointer-events-none transition-opacity z-[200] max-w-[90vw]"></div>
+<div id="modal" class="hidden fixed inset-0 z-[150] bg-black/40 flex items-center justify-center p-4" role="dialog" aria-modal="true"></div>
+<script>
+    const $=id=>document.getElementById(id),DAY=864e5,pad=n=>String(n).padStart(2,"0");
+    const fmt=d=>pad(d.getDate())+"."+pad(d.getMonth()+1)+"."+d.getFullYear(),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)},addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
+    const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const nowT=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
+    function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+    const THR={test:70,comp:60,min:60},APPEAL_DAYS=10,REINSTATE_M=6;
+    let TODAY=parse("2026-12-11"),role="chair",q="",fs="";
+    const ROLES={chair:["Председатель","Дубков А.В."],admin:["Администратор СА","Давыдович Ю.В."]};
+    const G={id:"А-2026-50/1",week:"50 неделя: 07.12.2026 – 13.12.2026",date:"2026-12-11",time:"10:00",form:"Очная",place:"г. Минск, ул. Краснозвездная, 12",kind:"Очередная (Приказ НКА от 15.10.2025 № 845)",chair:"Дубков А.В.",members:["Манак Е.С.","Шведова Н.С.","Давыдович Ю.В."],membersGKI:["-"], test:"Аттестация специалистов по ТИ 22.04.2026",status:"formed",testOn:false,signed:null,done:null,rsti:null,appeals:0};
+    const SUR=["Иванов","Петров","Сидоров","Козлов","Смирнов","Новиков","Морозов","Волков","Соловьёв","Васильев","Зайцев","Павлов","Семёнов","Голубев","Виноградов","Богданов","Воробьёв","Фёдоров","Михайлов","Беляев","Тарасов","Белов","Комаров","Орлов","Киселёв"];
+    const NM=["Игорь","Пётр","Сергей","Анна","Мария","Олег","Елена","Андрей","Наталья","Дмитрий","Ольга","Алексей","Татьяна"],PT=["Иванович","Петрович","Сергеевич","Андреевна","Олеговна","Дмитриевич","Алексеевна"];
+    const TORS=["РУП Минское областное агентство по государственной регистрации и земельному кадастру", "РУП Брестское агентство по государственной регистрации и земельному кадастру","РУП Витебское агентство по государственной регистрации и земельному кадастру", "РУП Гомельское агентство по государственной регистрации и земельному кадастру", "РУП Гродненское агентство по государственной регистрации и земельному кадастру","РУП Минское областное агентство по государственной регистрации и земельному кадастру","РУП Минское городское агентство по государственной регистрации и земельному кадастру","ТОР Борисов"];
+    const CAND=SUR.map((s,i)=>{const r=rng(i*131+7),cat=i%3===1?"Стажер":"Специалист по ТИ";return{id:i+1,fio:`${s} ${NM[i%NM.length]} ${PT[(i*3)%PT.length]}`,short:`${s} ${NM[i%NM.length][0]}.${PT[(i*3)%PT.length][0]}.`,cat,tor:TORS[i%TORS.length],exp:cat==="Стажер"?"менее 1 года":(2+Math.floor(r()*14))+" лет",edu:["Высшее, БНТУ, 2016","Высшее, БГУ, 2019","Среднее специальное, 2012","Высшее, БарГУ, 2021"][i%4],qual:cat==="Стажер"?"не проходил":"Повышение квалификации, "+(2023+i%3),test:null,comp:null,iv:0,ivOn:false,state:"none",dec:"",note:"",vio:null,ack:null,appeal:false,absent:""}});
+    const ST={none:["Не приступал","bg-surface-container-low","border-outline-variant","bg-slate-400"],testing:["В процессе","bg-amber-50","border-amber-400","bg-amber-500"],review:["На проверке","bg-sky-50","border-sky-400","bg-sky-500"],ok:["Аттестован","bg-emerald-50","border-emerald-500","bg-emerald-600"],fail:["Не аттестован","bg-red-50","border-red-500","bg-red-600"],removed:["Отстранен","bg-red-50","border-red-500","bg-red-600"],absent_bad:["Не явился (без ув. причины)","bg-red-50","border-red-500","bg-red-600"],absent_ok:["Не явился (ув. причина)","bg-orange-50","border-orange-400","bg-orange-500"],refuse:["Отказ от прохождения","bg-red-50","border-red-500","bg-red-600"],appeal:["Подана апелляция","bg-purple-50","border-purple-500","bg-purple-600"]};
+    const GST={formed:["Сформирована","bg-[#4e69c3]"],done:["Аттестация проведена","bg-[#ffa12b]"],appeal:["Апелляция","bg-purple-600"],closed:["Закрыта","bg-slate-500"]};
+    const sk=a=>a.appeal?"appeal":a.state;
+    const FINAL=["ok","fail","removed","absent_bad","absent_ok","refuse"],PRESENT=a=>!["absent_bad","absent_ok"].includes(a.state);
+    const endAppeal=()=>addD(G.done,APPEAL_DAYS),can=()=>role==="chair"&&!G.signed,compLabel=a=>a.cat==="Стажер"?"Характеристика":"Качество работ";
+    const okText=a=>a.cat==="Стажер"?"Признан получившим право на выполнение работ":"Присвоена (подтверждена) квалификационная категория";
+    const toast=t=>{const e=$("toast");e.textContent=t;e.classList.replace("opacity-0","opacity-100");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.replace("opacity-100","opacity-0"),3600)};
+    function openM(h){$("modal").innerHTML=`<div class="bg-surface-container-lowest rounded-xl w-full max-w-xl p-6 max-h-[90vh] overflow-auto cs shadow-xl">${h}</div>`;$("modal").classList.remove("hidden")}
+    function closeM(){
+        $("modal").classList.add("hidden");
+        $("modal").innerHTML="";
+        cur=null}
+    let cur=null;
+    const BTN="px-4 py-2 rounded-lg font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed",B2=`bg-surface-container-high hover:bg-surface-container-highest ${BTN}`,B1=`primary-gradient text-on-primary ${BTN}`;
+    const lab=(t,h)=>`<label class="block"><span class="block text-[11px] font-bold uppercase tracking-wider text-outline mb-1">${t}</span>${h}</label>`;
+    const errBox=()=>`<div id="merr" class="hidden mb-3 p-3 rounded-xl bg-error-container border-l-4 border-error text-sm text-on-error-container space-y-1"></div>`;
+    const showErr=er=>{const b=$("merr");b.innerHTML=er.map(e=>`<p>${e}</p>`).join("");b.classList.remove("hidden")};
 
-<!--</td>-->
-<!--<td class="px-4 py-2 text-center font-bold text-error">0/100</td>-->
-<!--<td class="px-4 py-2 text-sm">&#45;&#45;</td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-<!--    </td>-->
-<td class="px-4 py-2 text-center font-extrabold text-error">0</td>
-<td class="px-4 py-2">
-<div class="text-xs font-bold text-error">Результат аннулирован</div>
-</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 4 -->
-<tr class="bg-green-100 hover:bg-green-200 transition-colors">
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="material-symbols-outlined text-green-500" title="Ознакомлен">check_circle</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-    <td class="px-4 py-2 sticky left-0 z-10">
-        <div class="flex items-center gap-4">
-            <div class="font-semibold text-on-surface ">Петрова Валерия Степановна</div>
-        </div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-sm font-medium">Специалист по ТИ</div>
-    </td>
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-sm">1.1</div>-->
-<!--    </td>-->
-    <td class="px-4 py-2">
-        <div class="text-sm">Гомельское Агентство</div>
-    </td>
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--            <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-<!--            <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-<!--        </div>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2 text-center">-->
-<!--        <button class="p-2 hover:bg-surface-container rounded-lg text-primary" title="Скачать характеристику">-->
-<!--            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">1</span>-->
-<!--            <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-<!--        </button>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--            <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-<!--            <span class="text-on-surface-variant italic">Оценка</span>-->
-<!--        </div>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2 text-center font-bold text-on-surface">40/40</td>-->
-<!--    <td class="px-4 py-2 text-sm">24.04.2026</td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--    </td>-->
-    <td class="px-4 py-2 text-center font-extrabold text-primary">12</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-tertiary">Аттестован, рекомендовано присвоение категории</div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 5 -->
-<tr class="bg-green-100 hover:bg-green-200 transition-colors">
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="material-symbols-outlined text-green-500" title="Ознакомлен">check_circle</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-    <td class="px-4 py-2 sticky left-0 z-10">
-        <div class="flex items-center gap-4">
-            <div class="font-semibold text-on-surface ">Кузнецов Михаил Петрович</div>
-        </div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-sm font-medium">Инженер</div>
-    </td>
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-sm">0.5</div>-->
-<!--    </td>-->
-    <td class="px-4 py-2">
-        <div class="text-sm">Брестское Агентство</div>
-    </td>
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--            <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-<!--            <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-<!--        </div>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2 text-center">-->
-<!--        <button class="p-2 hover:bg-surface-container rounded-lg text-primary" title="Скачать характеристику">-->
-<!--            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-<!--            <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-<!--        </button>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-<!--            <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-<!--            <span class="text-on-surface-variant italic">Оценка</span>-->
-<!--        </div>-->
-<!--    </td>-->
-<!--    <td class="px-4 py-2 text-center font-bold text-on-surface">40/40</td>-->
-<!--    <td class="px-4 py-2 text-sm">24.04.2026</td>-->
-<!--    <td class="px-4 py-2">-->
-<!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">1</span>-->
-<!--    </td>-->
-    <td class="px-4 py-2 text-center font-extrabold text-primary">8</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-tertiary">Аттестован, рекомендовано присвоение категории</div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 6 -->
-<tr class="bg-red-100 hover:bg-red-200 transition-colors">
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="material-symbols-outlined text-green-500" title="Ознакомлен">check_circle</span>
-    </td>
-    <td class="px-4 py-2 sticky group-hover:bg-surface-container-low/50 z-20 text-center">
-        <span class="text-on-surface-variant opacity-50">—</span>
-    </td>
-    <td class="px-4 py-2 sticky left-0 z-10">
-        <div class="flex items-center gap-4">
-            <div class="font-semibold text-on-surface ">Михальченко Виталий Маркович</div>
-        </div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-sm font-medium">Специалист по ТИ</div>
-    </td>
-    <!--    <td class="px-4 py-2">-->
-    <!--        <div class="text-sm">0.5</div>-->
-    <!--    </td>-->
-    <td class="px-4 py-2">
-        <div class="text-sm">Витебское Агентство</div>
-    </td>
-    <!--    <td class="px-4 py-2">-->
-    <!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-    <!--            <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-    <!--            <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-    <!--        </div>-->
-    <!--    </td>-->
-    <!--    <td class="px-4 py-2 text-center">-->
-    <!--        <button class="p-2 hover:bg-surface-container rounded-lg text-primary" title="Скачать характеристику">-->
-    <!--            <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-    <!--            <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-    <!--        </button>-->
-    <!--    </td>-->
-    <!--    <td class="px-4 py-2">-->
-    <!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-    <!--    </td>-->
-    <!--    <td class="px-4 py-2">-->
-    <!--        <div class="text-[11px] leading-tight max-w-[250px]">-->
-    <!--            <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-    <!--            <span class="text-on-surface-variant italic">Оценка</span>-->
-    <!--        </div>-->
-    <!--    </td>-->
-    <!--    <td class="px-4 py-2 text-center font-bold text-on-surface">40/40</td>-->
-    <!--    <td class="px-4 py-2 text-sm">24.04.2026</td>-->
-    <!--    <td class="px-4 py-2">-->
-    <!--        <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">1</span>-->
-    <!--    </td>-->
-    <td class="px-4 py-2 text-center font-extrabold text-error">5</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-error">Не аттестован, не соответствует занимаемой должности</div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Решение не принималось</div>
-    </td>
-</tr>
-<!-- Row 7 -->
-<tr class="bg-red-100 hover:bg-red-200 transition-colors">
-    <td class="px-4 py-2 text-center">
-        <span class="material-symbols-outlined text-error" title="Отказался(ась) от ознакомления">report</span>
-    </td>
-    <td class="px-4 py-2 text-center">
-        <div class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase"><span class="material-symbols-outlined text-[12px]">warning</span><span class="">Подана</span></div>
-    </td>
-    <td class="px-4 py-2 sticky left-0 z-10">
-        <div class="flex items-center gap-4">
-            <div class="font-semibold text-on-surface">Федорова Анжела Степановна</div>
-        </div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-sm font-medium">Инженер</div>
-    </td>
-    <!--<td class="px-4 py-2">-->
-    <!--<div class="text-sm">15.9</div>-->
-    <!--</td>-->
-    <td class="px-4 py-2">
-        <div class="text-sm">Гомельское агентство</div>
-    </td>
-    <!--<td class="px-4 py-2">-->
-    <!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-    <!--        <span class="font-bold">Образование, наименование учебного заведения</span><br/>-->
-    <!--        <span class="text-on-surface-variant italic">Cпециальность по образованию, квалификация</span>-->
-    <!--    </div>-->
-    <!--</td>-->
-    <!--<td class="px-4 py-2 text-center">-->
-    <!--<button class="p-2 hover:bg-surface-container rounded-lg text-primary opacity-50" disabled="">-->
-    <!--    <span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">3</span>-->
-    <!--<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>-->
-    <!--</button>-->
-    <!--</td>-->
-    <!--<td class="px-4 py-2">-->
-    <!--<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-1 rounded-full uppercase">-1</span>-->
-    <!--</td>-->
-    <!--<td class="px-4 py-2">-->
-    <!--&lt;!&ndash;<div class="text-[11px] text-on-surface-variant italic">где, номер документа, дата его выдачи, наименование курсов, оценка</div>&ndash;&gt;-->
-    <!--    <div class="text-[11px] leading-tight max-w-[250px]">-->
-    <!--        <span class="font-bold">где, номер документа, дата его выдачи, наименование курсов, оценка</span><br/>-->
-    <!--        <span class="text-on-surface-variant italic">Оценка</span>-->
-    <!--    </div>-->
-
-    <!--</td>-->
-    <!--<td class="px-4 py-2 text-center font-bold text-error">0/100</td>-->
-    <!--<td class="px-4 py-2 text-sm">&#45;&#45;</td>-->
-    <!--    <td class="px-4 py-2">-->
-    <!--        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 rounded-full uppercase">0</span>-->
-    <!--    </td>-->
-    <td class="px-4 py-2 text-center font-extrabold text-error">4</td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-error">Не аттестован, не соответствует занимаемой должности</div>
-    </td>
-    <td class="px-4 py-2">
-        <div class="text-xs font-bold text-on-surface-variant">Оставить в силе/Отменить</div>
-    </td>
-</tr>
-</tbody>
-</table>
-</div>
-    <!-- Pagination -->
-    <div class="p-8 flex items-center justify-between mt-auto">
-        <span class="text-xs text-outline font-medium">Показано 1-5 из 25 претендентов</span>
-        <div class="flex gap-2">
-            <button class="p-2 bg-surface-container-lowest text-outline hover:text-primary rounded transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
-            <button class="w-8 h-8 flex items-center justify-center bg-surface-tint text-white font-label-md rounded">1</button>
-            <button class="w-8 h-8 flex items-center justify-center text-outline hover:bg-surface-container-high rounded">2</button>
-            <button class="w-8 h-8 flex items-center justify-center text-outline hover:bg-surface-container-high rounded">3</button>
-            <button class="p-2 bg-surface-container-lowest text-outline hover:text-primary rounded transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
-        </div>
-    </div>
-</section>
-</main>
-
-</body></html>
+    function sync(){ // автозакрытие группы
+        if(G.status==="done"&&!G.appeals&&TODAY>endAppeal()){G.status="closed"}
+    }
+    function render(){
+        sync();
+        head();
+        stats();
+        rows();
+        $("dEnd").disabled=!(G.testOn&&CAND.some(a=>a.state==="testing"));
+        const opts=CAND.filter(a=>["ok","fail","removed"].includes(a.state)&&!a.appeal);
+        $("dApc").innerHTML=opts.map(a=>`<option value="${a.id}">${a.short} — ${ST[a.state][0]}</option>`).join("")||"<option value=''>Нет претендентов для апелляции</option>";
+        $("dApp").disabled=!(["done","appeal"].includes(G.status)&&TODAY<=endAppeal()&&opts.length)}
+    function head(){
+        // $("uRole").textContent=ROLES[role][0];
+        // $("uName").textContent=ROLES[role][1];
+        $("gid").textContent=G.id;
+        $("gweek").textContent=G.week;
+        const[sl,sb]=GST[G.status];
+        $("gst").textContent=sl;
+        $("gst").className=`text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary ${sb}`;
+        const idx=G.status==="closed"?4:G.status==="done"||G.status==="appeal"?3:G.signed?2:G.testOn?1:0;
+        const names=["Сформирована","Тест активирован","Протокол подписан ЭЦП",G.status==="appeal"?"Апелляция":"Аттестация проведена","Закрыта"];
+        $("steps").innerHTML=names.map((n,i)=>`<li class="flex items-center gap-2"><span class="px-3 py-1 rounded-full ${i===idx?"primary-gradient text-on-primary":i<idx?"bg-primary-fixed text-primary":"bg-surface-container text-outline"}">${i<idx?"✓ ":""}${n}</span>${i<4?'<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>':""}</li>`).join("");
+        const P=(k,v)=>`<div><p class="text-[11px] font-bold uppercase tracking-wider text-outline">${k}</p><p class="font-semibold">${v}</p></div>`;
+        $("params").innerHTML=P("Группа",G.id)+P("Дата и время",`${fmt(parse(G.date))} в ${G.time}`)+P("Форма и место проведения",`${G.form} (${G.place})`)+P("Вид аттестации и основание",G.kind)+P("Председатель (или заместитель)",G.chair)+P("Члены комиссии",`${G.members.join(", ")}`)+P("Приглашенные лица",`${G.membersGKI.join(", ")}`)+P("Назначенный тест",G.test)+P("Тест",G.testOn?'<span class="text-emerald-700">Тест активирован</span>':'<span class="text-outline">Не активирован</span>');
+        let inf="";
+        if(G.signed)inf+=`<div class="mb-3 p-3 rounded-xl bg-primary-fixed text-sm">Протокол и Аттестационные листы подписаны ЭЦП Председателя АК. <b>Дата аттестации: ${fmt(G.signed)}</b> (дата подписания Протокола). Хранение в ИС — 15 лет.</div>`;
+        if(G.rsti)inf+=`<div class="mb-3 p-3 rounded-xl bg-[#ffa12b]/20 text-sm space-y-1"><p><b>Данные переданы в РСТИ</b> (${fmt(G.rsti.at)}, ${G.rsti.t}): результаты, сведения Аттестационных листов и файлы подписанных документов.</p><p>Новых записей (стажёры): ${G.rsti.created}; обновлено статусов специалистов: ${G.rsti.upd} (действующая: ${G.rsti.act}, приостановленная: ${G.rsti.susp}). <button data-a="resend" class="underline font-bold text-primary">Повторить передачу</button></p></div>
+<div class="mb-3 p-3 rounded-xl ${G.status==="appeal"?"bg-purple-100 border-l-4 border-purple-600":"bg-surface-container-low"} text-sm">${G.status==="appeal"?`<b>Подана апелляция: ${G.appeals}.</b> Группа в статусе «Апелляция»: автоматическое закрытие не выполняется. Апелляционная комиссия формируется на странице «Формирование групп».`:G.status==="closed"?`<b>Группа закрыта:</b> апелляций не поступило, окно апелляции закончилось ${fmt(endAppeal())}.`:`Окно апелляции: претендентам в ЛК доступны Аттестационный лист и кнопка подачи апелляции до <b>${fmt(endAppeal())}</b> (${APPEAL_DAYS} календарных дней). Если апелляций не будет, группа автоматически перейдёт в статус «Закрыта».`}</div>`;
+        if(role!=="chair")inf+=`<div class="mb-3 p-3 rounded-xl bg-surface-container-low text-sm">Режим просмотра: ${role==="sec"?"Секретарь АК ведёт делопроизводство и формирует Протокол, но не редактирует оценки":"Администратор СА контролирует ход тестирования и видит документы без права редактирования"}.</div>`;
+        $("info").innerHTML=inf;
+        const act=iso(TODAY)===G.date;
+        $("hbtn").innerHTML=`<button data-a="activate" class="${B1}" ${role==="chair"&&!G.testOn&&!G.signed&&act?"":"disabled"} title="Доступна Председателю АК в день проведения аттестации">Активировать тест</button>
+<button data-a="sign" class="${B1}" ${role==="chair"&&G.testOn&&!G.signed?"":"disabled"} title="Доступна Председателю АК после активации теста">Подписать Протокол ЭЦП</button>
+<button data-a="finish" class="${B1}" ${role==="chair"&&G.signed&&!G.done?"":"disabled"} title="Активна после подписания Протокола">Завершить аттестацию</button>
+<button data-a="prot" class="${B2}">Предпросмотр Протокола</button>`;
+    }
+    function counts(){const c={tot:CAND.length,abs:CAND.filter(a=>!PRESENT(a)).length,ok:CAND.filter(a=>a.state==="ok").length,fail:CAND.filter(a=>["fail","refuse"].includes(a.state)).length,rem:CAND.filter(a=>a.state==="removed").length,ap:CAND.filter(a=>a.appeal).length,wait:CAND.filter(a=>["none","testing","review"].includes(a.state)).length};c.pr=c.tot-c.abs;return c}
+    function stats(){const c=counts(),pc=c.pr?(c.ok/c.pr*100).toFixed(1):"0.0";
+        const T=(k,v,s="")=>`<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40"><p class="text-[11px] font-bold uppercase tracking-wider text-outline">${k}</p><p class="text-2xl font-black text-[#001453]">${v}</p><p class="text-xs text-outline">${s||"&nbsp;"}</p></div>`;
+        $("stats").innerHTML=T("Всего в группе",c.tot,"без ограничения числа")+T("Явилось",c.pr)+T("Не явилось",c.abs)+T("Аттестовано",c.ok,`${pc}% от явившихся`)+T("Не аттестовано",c.fail,c.wait?`ожидают решения: ${c.wait}`:"")+T("Апелляций",c.ap)+T("Отстранено",c.rem)}
+    function matchF(a){const s=sk(a);if(fs==="absent")return["absent_bad","absent_ok","refuse"].includes(s);if(fs==="fail")return["fail","removed"].includes(s);return !fs||s===fs}
+    function rows(){
+        $("rows").innerHTML=CAND.filter(a=>matchF(a)&&a.fio.toLowerCase().includes(q.toLowerCase())).map(a=>{const s=sk(a),[l,bg,bd,dot]=ST[s];
+            const quick=!can()?"":a.state==="none"?`<button data-a="absent" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">Неявка / отказ</button>`:["testing","review","ok","fail"].includes(a.state)?`<button data-a="remove" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs text-error">Отстранить</button>`:"";
+            return`<tr class="${bg} border-l-4 ${bd} border-b border-outline-variant/20 text-sm"><td class="px-3 py-2 text-center"><b>${a.short}</b><div class="text-xs text-outline">${s==="appeal"?"":""}<span class="inline-block w-2 h-2 rounded-full ${dot} mr-1"></span>${l}</div></td><td class="py-2 pr-2 text-center">${a.cat==="Стажер"?"Стажёр":"Специалист"}</td><td class="py-2 pr-2">${a.tor}</td><td class="py-2 text-center">${a.test!=null?a.test+" / 3":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 3":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 2":"—"}</td><td class="py-2 text-center">${a.ivOn?(a.iv+" б."):"—"}${a.ivOn&&!FINAL.includes(a.state)?'<div class="text-xs text-sky-700">назначено</div>':""}</td><td class="py-2 text-center">${a.dec?`<b>${a.dec}</b>`:"—"}</td><td class="py-2 text-right whitespace-nowrap space-x-1"><button data-a="al" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">АЛ</button><button data-a="det" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">Детали</button>${quick}</td></tr>`}).join("")||`<tr><td colspan="7" class="py-8 text-center text-sm text-outline">Нет претендентов по условиям фильтра.</td></tr>`;
+        $("legend").innerHTML=["none","testing","review","ok","fail","appeal"].map(k=>`<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full ${ST[k][3]}"></span>${k==="fail"?"Не аттестован / Отстранен / Неявка":ST[k][0]}</span>`).join("")}
+    const byId=id=>CAND.find(a=>a.id===+id);
+    /* ---- явка ---- */
+    function openAbsent(id){const a=byId(id);cur=a;openM(`<h2 class="text-headline-md font-bold mb-1">Явка: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-4">Статус проставляется до старта теста.</p>
+<div class="space-y-2 mb-3 text-sm">${[["absent_bad","Неаттестован (неявка без уважительной причины)","Новая заявка не подаётся, специалист остаётся в общей группе и переносится на другой период."],["absent_ok","Неявка по уважительной причине","Проходит аттестацию в следующий плановый период автоматически, новая заявка не подаётся."],["refuse","Неаттестован (отказ от прохождения)","Фиксируется в Протоколе."]].map(([v,t,d],i)=>`<label class="flex gap-2 p-3 rounded-lg bg-surface-container-low cursor-pointer"><input type="radio" name="ab" value="${v}" class="mt-1 text-primary focus:ring-primary" ${i?"":"checked"}><span><b>${t}</b><span class="block text-xs text-outline">${d}</span></span></label>`).join("")}</div>
+<div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="absentOk" class="${B1}">Сохранить</button></div>`)}
+    function saveAbsent(){const a=cur,v=document.querySelector('input[name=ab]:checked').value;a.state=v;a.dec=v==="absent_ok"?"Не явился":"Не явился";a.note=v==="absent_ok"?"Перенос на следующий плановый период":v==="absent_bad"?"Неявка без уважительной причины":"Отказ от прохождения";closeM();toast(v==="absent_ok"?"Претендент автоматически перенесён в следующий период":"Статус зафиксирован");render()}
+    /* ---- отстранение ---- */
+    const VIO=["Использование средств связи","Использование справочной литературы","Помощь сторонних лиц","Нарушение правил прокторинга"];
+    function openRemove(id){const a=byId(id);cur=a;openM(`<h2 class="text-headline-md font-bold mb-1">Отстранить претендента: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-4">Основание: п. 33 Положения. Сессия претендента будет заблокирована.</p>
+<div class="space-y-3 mb-3">${lab("Тип нарушения",`<select id="rv" class="inp"><option value="">Выберите тип</option>${VIO.map(v=>`<option>${v}</option>`).join("")}</select>`)}${lab("Описание нарушения (обязательно)",`<textarea id="rd" rows="3" class="inp"></textarea>`)}
+<label class="flex gap-2 text-sm"><input type="checkbox" id="rc" class="rounded text-primary focus:ring-primary mt-0.5">Подтверждаю, что нарушение выявлено и зафиксировано</label></div>${errBox()}
+<div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="removeOk" class="${B1}">Отстранить</button></div>`)}
+    function saveRemove(){const a=cur,v=$("rv").value,d=$("rd").value.trim(),er=[];if(!v)er.push("Выберите тип нарушения.");if(!d)er.push("Опишите нарушение.");if(!$("rc").checked)er.push("Подтвердите нарушение.");if(er.length)return showErr(er);
+        a.state="removed";a.dec="Не аттестован. Отстранен от аттестации";a.vio={type:v,desc:d,until:addM(TODAY,REINSTATE_M)};closeM();toast("Претендент отстранён, сессия заблокирована");render()}
+    /* ---- собеседование и решение ---- */
+    function openDec(id){const a=byId(id),meet=a.test>=THR.test&&a.comp>=THR.comp;cur=a;
+        openM(`<h2 class="text-headline-md font-bold mb-1">Результат и решение АК: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-3">Тест: ${a.test}, ${compLabel(a).toLowerCase()}: ${a.comp}. Пороговые баллы по Матрице: тест ≥ ${THR.test}, ${compLabel(a).toLowerCase()} ≥ ${THR.comp}. ${meet?"Пороги достигнуты.":"Пороги не достигнуты."}</p>
+<div class="space-y-3 mb-3">${lab("Балл за собеседование (0 — не проводилось)",`<input type="number" id="di" class="inp" min="0" max="100" value="${a.iv}">`)}${lab("Решение Аттестационной комиссии",`<select id="dd" class="inp"><option ${a.state==="ok"||(a.state==="review"&&meet)?"selected":""} value="ok">Аттестован — ${okText(a)}</option><option ${a.state==="fail"||(a.state==="review"&&!meet)?"selected":""} value="fail">Не аттестован</option></select>`)}${lab("Обоснование (обязательно, если решение расходится с Матрицей)",`<textarea id="dn" rows="2" class="inp">${esc(a.note||"")}</textarea>`)}</div>${errBox()}
+<div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="decOk" class="${B1}">Сохранить решение</button></div>`)}
+    function saveDec(){const a=cur,v=$("dd").value,n=+$("di").value,note=$("dn").value.trim(),meet=a.test>=THR.test&&a.comp>=THR.comp,er=[];
+        if(!(n>=0&&n<=100))er.push("Балл собеседования должен быть от 0 до 100.");
+        if((v==="ok")!==meet&&!note)er.push("Решение расходится с пороговыми баллами Матрицы: укажите обоснование.");if(er.length)return showErr(er);
+        a.iv=n;if(n>0)a.ivOn=true;a.state=v;a.dec=v==="ok"?"Аттестован":"Не аттестован";
+        a.note=note;
+        closeM();
+        toast("Решение АК внесено");
+        render()}
+    /* ---- детали ---- */
+    function openDet(id){const a=byId(id),s=sk(a);
+        cur=a;
+        const acts=!can()?`<p class="text-sm text-outline">Редактирование недоступно: ${G.signed?"Протокол уже подписан ЭЦП":"требуется роль Председателя АК"}.</p>`:
+            [a.state==="none"?`<button data-a="absent" data-id="${a.id}" class="${B2}">Отметить неявку / отказ</button>`:"",a.test!=null&&!a.ivOn?`<button data-a="iv" data-id="${a.id}" class="${B2}">Назначить собеседование</button>`:"",a.test!=null?`<button data-a="dec" data-id="${a.id}" class="${B1}">Внести результат и решение</button>`:"",["testing","review","ok","fail"].includes(a.state)?`<button data-a="remove" data-id="${a.id}" class="${B2} text-error">Отстранить</button>`:""].join(" ");
+        const R=(k,v)=>`<div class="flex justify-between gap-3 py-1 border-b border-outline-variant/20 text-sm"><span class="text-outline">${k}</span><span class="font-semibold text-right">${v}</span></div>`;
+        openM(`<div class="flex justify-between gap-2 mb-3"><h2 class="text-headline-md font-bold">${a.fio}</h2><span class="${ST[s][3]} text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider h-fit">${ST[s][0]}</span></div>
+${R("Должность",a.cat==="Стажер"?"Стажёр":"Специалист по ТИ")}${R("Организация",a.tor)}${R("Тест",a.test!=null?a.test+" / 100":"—")}${R(compLabel(a),a.comp!=null?a.comp+" / 100":"—")}${R("Собеседование",a.ivOn?a.iv+" б.":"не назначено")}${R("Решение",a.dec||"—")}${a.note?R("Примечание",esc(a.note)):""}${a.vio?R("Нарушение",esc(a.vio.type)+": "+esc(a.vio.desc))+R("Повторный допуск","не ранее "+fmt(a.vio.until)):""}${a.appeal?R("Апелляция","подана"):""}
+<div class="flex flex-wrap gap-2 justify-end mt-4">${acts}<button data-a="close" class="${B2}">Закрыть</button></div>`)}
+    /* ---- Аттестационный лист ---- */
+    function openAL(id){const a=byId(id);cur=a;const fin=FINAL.includes(a.state);
+        const R=(k,v)=>`<div class="flex justify-between gap-3 py-1 border-b border-outline-variant/20 text-sm"><span class="text-outline">${k}</span><span class="font-semibold text-right">${v}</span></div>`;
+        const ack=a.ack?(a.ack.ok?`Ознакомлен(а): ${fmt(a.ack.d)} ${a.ack.t}`:`Отказ от ознакомления: ${fmt(a.ack.d)} ${a.ack.t}`):"Ожидает ознакомления";
+        openM(`<h2 class="text-headline-md font-bold mb-1">Аттестационный лист</h2><p class="text-sm text-on-surface-variant mb-3">${a.fio} · ${G.id}${G.signed?"":" · черновик (подписывается ЭЦП вместе с Протоколом)"}</p>
+<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-2">Сведения</p>${R("Должность",a.cat==="Стажер"?"Стажёр":"Специалист по ТИ")}${R("Стаж",a.exp)}${R("Организация по регистрации",a.tor)}
+<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Образование и повышение квалификации</p>${R("Образование",a.edu)}${R("Последнее повышение квалификации",a.qual)}
+<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Оценки</p>${R(a.cat==="Стажер"?"Балл за характеристику":"Балл за проверку качества работ",a.comp!=null?a.comp:"—")}${R("Балл за тест",a.test!=null?a.test:"—")}${R("Балл за собеседование",a.iv+(a.ivOn?"":" (не проводилось)"))}
+<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Решение АК</p>${R("Решение",fin&&a.dec?a.dec+(a.state==="ok"?": "+okText(a):""):"Решение ещё не принято")}${R("Дата аттестации",G.signed?fmt(G.signed):"определяется датой подписания Протокола")}
+<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Ознакомление претендента</p>${R("Отметка",ack)}
+${G.signed&&["ok","fail","removed"].includes(a.state)&&!a.ack?`<div class="mt-3 p-2 border border-dashed border-outline rounded-lg text-xs"><span class="font-bold uppercase text-outline">Демо: личный кабинет претендента</span><div class="flex flex-wrap gap-2 mt-2"><button data-a="ack1" class="${B2} !py-1 text-xs">С аттестационным листом ознакомлен(а)</button><button data-a="ack0" class="${B2} !py-1 text-xs">Отказаться от ознакомления</button></div></div>`:""}
+<div class="flex justify-end mt-4"><button data-a="close" class="${B2}">Закрыть</button></div>`)}
+    /* ---- Протокол ---- */
+    function openProt(){const c=counts(),R=(k,v)=>`<p><b>${k}:</b> ${v}</p>`,vio=CAND.filter(a=>a.vio);
+        openM(`<h2 class="text-headline-md font-bold mb-3">Протокол заседания Аттестационной комиссии</h2><div class="text-sm space-y-1 mb-3">${R("Номер","ПА-"+G.id.replace("Гр-",""))}${R("Дата",G.signed?fmt(G.signed)+" (дата подписания ЭЦП)":fmt(parse(G.date))+" (проект, дата аттестации — дата подписания ЭЦП)")}${R("Время",G.time)}${R("Место",G.form+", "+G.place)}${R("Вид аттестации",G.kind)}${R("Состав АК","председатель "+G.chair+"; члены: "+G.members.join(", ")+"; секретарь "+G.sec)}${R("Результаты голосования","единогласно (демо-значение)")}${R("Итого","явилось "+c.pr+", аттестовано "+c.ok+", не аттестовано "+(c.fail+c.rem)+", не явилось "+c.abs)}</div>
+<div class="overflow-auto cs max-h-64 mb-3"><table class="w-full text-xs"><thead><tr class="text-left text-outline uppercase"><th class="py-1">Претендент</th><th>Тест</th><th>Хар./Кач.</th><th>Собес.</th><th>Решение</th></tr></thead><tbody>${CAND.map(a=>`<tr class="border-t border-outline-variant/30"><td class="py-1">${a.short}</td><td>${a.test??"—"}</td><td>${a.comp??"—"}</td><td>${a.ivOn?a.iv:"—"}</td><td>${a.dec||ST[sk(a)][0]}</td></tr>`).join("")}</tbody></table></div>
+${vio.length?`<p class="text-sm font-bold mb-1">Отметки об отстранениях</p><ul class="list-disc pl-5 text-sm mb-3">${vio.map(a=>`<li>${a.short}: ${esc(a.vio.type)} — ${esc(a.vio.desc)}</li>`).join("")}</ul>`:""}
+<p class="text-xs text-outline mb-3">Формирует Секретарь АК. Подписывается ЭЦП Председателя АК. Хранится в ИС 15 лет.</p><div class="flex justify-end"><button data-a="close" class="${B2}">Закрыть</button></div>`)}
+    /* ---- подписание ---- */
+    function openSign(){const bad=CAND.filter(a=>["none","testing","review"].includes(a.state));
+        if(bad.length){openM(`<h2 class="text-headline-md font-bold mb-2">Подписать Протокол нельзя</h2><div class="p-3 rounded-xl bg-error-container border-l-4 border-error text-sm text-on-error-container mb-4"><p class="mb-1">Решение не принято у претендентов: ${bad.length}.</p><ul class="list-disc pl-5">${bad.slice(0,8).map(a=>`<li>${a.short} — ${ST[a.state][0]}</li>`).join("")}${bad.length>8?"<li>…</li>":""}</ul></div><div class="flex justify-end"><button data-a="close" class="${B2}">Понятно</button></div>`);return}
+        const c=counts();openM(`<h2 class="text-headline-md font-bold mb-2">Подписать Протокол ЭЦП</h2><p class="text-sm text-on-surface-variant mb-3">Будут подписаны Протокол и ${CAND.length} Аттестационных листов. Датой аттестации станет <b>${fmt(TODAY)}</b>. После подписания оценки и решения редактировать нельзя.</p><div class="p-3 rounded-lg bg-surface-container-low text-sm mb-4">Явилось ${c.pr}; аттестовано ${c.ok}; не аттестовано ${c.fail+c.rem}; не явилось ${c.abs}.</div><div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="signOk" class="${B1}">Подписать ЭЦП Председателя</button></div>`)}
+    function rstiPush(){const c=CAND.filter(a=>a.cat==="Стажер"&&a.state==="ok").length,sp=CAND.filter(a=>a.cat!=="Стажер"&&PRESENT(a)),act=sp.filter(a=>a.state==="ok").length;
+        G.rsti={at:TODAY,t:nowT(),created:c,upd:sp.length,act,susp:sp.length-act}}
+    /* ---- события ---- */
+    document.addEventListener("click",e=>{
+        if(e.target.id==="modal"){closeM();return}
+        const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+        if(b.id==="dEnd"){CAND.filter(x=>x.state==="testing").forEach(x=>{const r=rng(x.id*7919);x.test=45+Math.floor(r()*54);x.comp=50+Math.floor(r()*51);
+            if(x.test>=THR.test&&x.comp>=THR.comp){x.state="ok";x.dec="Аттестован"}else if(x.test<THR.min){x.state="fail";x.dec="Не аттестован";x.note="Не достигнут пороговый балл"}else x.state="review"});
+            toast("Тестирование завершено, баллы рассчитаны автоматически");render();return}
+        if(b.id==="dApp"){const x=byId($("dApc").value);if(!x)return;x.appeal=true;G.appeals++;G.status="appeal";toast("Получена апелляция: "+x.short+". Статус группы: «Апелляция»");render();return}
+        if(b.id==="d10"){TODAY=addD(TODAY,10);$("demo").value=iso(TODAY);render();return}
+        if(a==="close")closeM();
+        else if(a==="activate"){G.testOn=true;CAND.forEach(x=>{if(x.state==="none")x.state="testing"});toast("Тест активирован: претендентам открыт доступ в личных кабинетах");render()}
+        else if(a==="sign")openSign();
+        else if(a==="signOk"){G.signed=TODAY;CAND.forEach(x=>{});closeM();toast("Протокол и Аттестационные листы подписаны ЭЦП");render()}
+        else if(a==="finish"){G.done=TODAY;G.status="done";rstiPush();toast("Данные переданы в РСТИ. Статус группы: «Аттестация проведена»");render()}
+        else if(a==="resend"){rstiPush();toast("Передача в РСТИ повторена");render()}
+        else if(a==="prot")openProt();
+        else if(a==="al")openAL(id);else if(a==="det")openDet(id);
+        else if(a==="absent")openAbsent(id);else if(a==="absentOk")saveAbsent();
+        else if(a==="remove")openRemove(id);else if(a==="removeOk")saveRemove();
+        else if(a==="dec")openDec(id);else if(a==="decOk")saveDec();
+        else if(a==="iv"){const x=byId(id);x.ivOn=true;if(x.state==="ok"||x.state==="fail")x.state="review",x.dec="";closeM();toast("Собеседование назначено, приглашение отправлено в личный кабинет претендента");render()}
+        else if(a==="ack1"||a==="ack0"){cur.ack={ok:a==="ack1",d:TODAY,t:nowT()};openAL(cur.id);toast("Отметка передана в Аттестационный лист и Протокол")}
+    });
+    $("role").onchange=e=>{role=e.target.value;render()};
+    $("demo").onchange=e=>{if(e.target.value){TODAY=parse(e.target.value);render()}};
+    $("q").oninput=e=>{q=e.target.value;rows()};$("fs").onchange=e=>{fs=e.target.value;rows()};
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").classList.contains("hidden"))closeM()});
+    $("demo").value=iso(TODAY);render();
+</script>
+</body>
+</html>
