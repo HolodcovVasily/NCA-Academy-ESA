@@ -219,13 +219,10 @@
 <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm transition-opacity" id="modal-add-candidate">
     <div class="bg-surface-container-low w-full max-w-[1600px] h-[95vh] overflow-hidden rounded-xl shadow-2xl flex flex-col">
         <!-- Modal Header -->
-        <div class="px-section-gap py-module-gap flex justify-between items-center bg-surface-container-lowest border-b-2 border-surface-container-low">
+        <div class="px-section-gap py-2 flex justify-between items-center bg-surface-container-lowest border-b-2 border-outline-variant">
             <header class="px-section-gap py-4 bg-surface-container-lowest sticky top-0 z-30">
                 <div class="flex flex-wrap justify-between items-center gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <a href="#" class="p-2 rounded-full hover:bg-surface-container" title="К группам периода">
-                            <span class="material-symbols-outlined">arrow_back</span>
-                        </a>
                         <div class="min-w-0">
                             <h1 class="text-headline-md font-bold flex items-center gap-2 flex-wrap">
                                 Протокол аттестации группы:
@@ -235,7 +232,7 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3 flex-wrap">
-                        <span id="gst" class="text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary"></span>
+<!--                        <span id="gst" class="text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary"></span>-->
                         <label class="flex items-center gap-2 text-xs text-outline">Роль (демо)
                             <select id="role" class="inp !w-auto !py-1">
                                 <option value="chair">Председатель (или заместитель)</option>
@@ -247,43 +244,49 @@
                     </div>
                 </div>
             </header>
+
+            <div class="flex">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <span id="gst" class="text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary"></span>
+                </div>
+                <button class="p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="window.location.href='../../3_Управление группами на аттестацию/Формирование групп_new2.html'">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
         </div>
         <!-- Modal Content (Scrollable) -->
-        <div class="flex-1 overflow-y-auto p-4">
-            <main class="flex-1 overflow-y-auto cs bg-surface-bright flex flex-col">
+        <div class="flex-1 overflow-y-auto">
+            <main class="flex-1 overflow-y-auto cs flex flex-col">
 
                 <div class="p-container-padding space-y-container-padding">
-                    <section class="bg-surface-container-lowest rounded-xl p-4">
+                    <section class="bg-surface-container-lowest rounded-xl p-4 border-2 border-outline-variant/60">
                         <ol id="steps" class="flex flex-wrap gap-x-2 gap-y-2 items-center text-xs font-bold"></ol>
                     </section>
-                    <section class="bg-surface-container-lowest rounded-xl p-6 border-2 border-outline-variant/60">
+                    <section class="bg-surface-container-lowest rounded-xl p-4 border-2 border-outline-variant/60">
                         <div class="flex items-center gap-2 mb-4">
-<!--                            <span class="material-symbols-outlined text-primary">settings</span>-->
                             <h2 class="text-headline-md font-bold">Параметры и состав комиссии</h2>
                         </div>
                         <div id="params" class="grid md:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-3 text-sm mb-4"></div>
                         <div id="info"></div>
                         <div id="hbtn" class="flex flex-wrap gap-2 pt-2"></div>
                     </section>
-                    <section class="space-y-2">
+                    <section class="bg-surface-container-lowest rounded-xl p-4 border-2 border-outline-variant/60">
                         <div class="flex items-center gap-2">
                             <h2 class="text-headline-md font-bold">Статистика группы</h2>
                         </div>
                         <div id="stats" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
                         </div>
                     </section>
-                    <section class="bg-surface-container-lowest rounded-xl overflow-hidden">
-                        <div class="p-6 pb-3">
+                    <section class="bg-surface-container-lowest rounded-xl p-4 border-2 border-outline-variant/60 overflow-hidden">
+                        <div class="p-4 pb-3">
                             <div class="flex items-center gap-2 mb-4">
-<!--                                <span class="material-symbols-outlined text-primary">checklist</span>-->
                                 <h2 class="text-headline-md font-bold">Список претендентов группы</h2>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <div class="relative flex-1 min-w-[220px]">
-<!--                                    <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>-->
-                                    <input id="q" class="inp pl-11 py-3" placeholder="Поиск по ФИО..." type="text">
+                                    <input id="q" class="w-full px-4 bg-surface-container-highest border-none rounded-lg focus:bg-surface-container-lowest focus:ring-0 focus:border-b-2 focus:border-surface-tint font-body-md text-on-surface appearance-none" placeholder="Поиск по ФИО..." type="text">
                                 </div>
-                                <select id="fs" class="inp !w-auto" aria-label="Фильтр по статусу">
+                                <select id="fs" class="w-auto px-4 bg-surface-container-highest border-none rounded-lg focus:bg-surface-container-lowest focus:ring-0 focus:border-b-2 focus:border-surface-tint font-body-md text-on-surface appearance-none" aria-label="Фильтр по статусу">
                                     <option value="">Все статусы</option>
                                     <option value="none">Не приступал</option>
                                     <option value="testing">В процессе</option>
@@ -306,6 +309,7 @@
                                     <th class="pb-3 text-center">Характеристика</th>
                                     <th class="pb-3 text-center">Критерий качества</th>
                                     <th class="pb-3 text-center">Собеседование</th>
+                                    <th class="pb-3 text-center">Результат</th>
                                     <th class="pb-3 text-center">Решение АК</th>
                                     <th class="pb-3 text-right">Действия</th>
                                 </tr>
@@ -315,11 +319,12 @@
                         </div>
                         <div class="flex flex-wrap gap-x-5 gap-y-2 px-6 pb-5 text-xs font-bold text-outline" id="legend"></div>
                     </section>
+<!--                    Не реализуется, нужно для отображения процесса-->
                     <section class="rounded-xl p-4 border-2 border-dashed border-outline-variant">
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-outline mb-3">Демо-панель: события из других систем (в продукте их нет)</p>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-outline mb-3">Демо-панель: события из других страниц системы</p>
                         <div class="flex flex-wrap gap-2 items-center">
                             <button id="dEnd" class="px-4 py-2 rounded-lg bg-surface-container-high font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed">Завершить тестирование (эмуляция)</button>
-                            <span class="text-xs text-outline">Тест считается автоматически, когда претендент ответил на все вопросы или вышло время.</span>
+                            <span class="text-xs text-outline">Тест завершается когда претендент ответил на все вопросы или завершается автоматически когда вышло время.</span>
                         </div>
                         <div class="flex flex-wrap gap-2 items-center mt-3">
                             <select id="dApc" class="inp !w-auto" style="min-width:14rem"></select>
@@ -341,16 +346,16 @@
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const nowT=()=>{const d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())};
     function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-    const THR={test:70,comp:60,min:60},APPEAL_DAYS=10,REINSTATE_M=6;
+    const THR={test:70,comp:60,min:60},APPEAL_DAYS=5,REINSTATE_M=6;
     let TODAY=parse("2026-12-11"),role="chair",q="",fs="";
     const ROLES={chair:["Председатель","Дубков А.В."],admin:["Администратор СА","Давыдович Ю.В."]};
-    const G={id:"А-2026-50/1",week:"50 неделя: 07.12.2026 – 13.12.2026",date:"2026-12-11",time:"10:00",form:"Очная",place:"г. Минск, ул. Краснозвездная, 12",kind:"Очередная (Приказ НКА от 15.10.2025 № 845)",chair:"Дубков А.В.",members:["Манак Е.С.","Шведова Н.С.","Давыдович Ю.В."],membersGKI:["-"], test:"Аттестация специалистов по ТИ 22.04.2026",status:"formed",testOn:false,signed:null,done:null,rsti:null,appeals:0};
+    const G={id:"А-2026-50/1",week:"50 неделя: 07.12.2026 – 13.12.2026",date:"2026-12-11",time:"10:00",timeForTest:"60",maxCountQ:"40",form:"Очная",place:"г. Минск, ул. Краснозвездная, 12",kind:"Очередная (Приказ НКА от 15.10.2025 № 845)",chair:"Дубков А.В.",members:["Манак Е.С.","Шведова Н.С.","Давыдович Ю.В."],membersGKI:["-"],secretary:["Давыдович Ю.В."],test:"Аттестация специалистов по ТИ 22.04.2026",status:"formed",testOn:false,signed:null,done:null,rsti:null,appeals:0};
     const SUR=["Иванов","Петров","Сидоров","Козлов","Смирнов","Новиков","Морозов","Волков","Соловьёв","Васильев","Зайцев","Павлов","Семёнов","Голубев","Виноградов","Богданов","Воробьёв","Фёдоров","Михайлов","Беляев","Тарасов","Белов","Комаров","Орлов","Киселёв"];
     const NM=["Игорь","Пётр","Сергей","Анна","Мария","Олег","Елена","Андрей","Наталья","Дмитрий","Ольга","Алексей","Татьяна"],PT=["Иванович","Петрович","Сергеевич","Андреевна","Олеговна","Дмитриевич","Алексеевна"];
     const TORS=["РУП Минское областное агентство по государственной регистрации и земельному кадастру", "РУП Брестское агентство по государственной регистрации и земельному кадастру","РУП Витебское агентство по государственной регистрации и земельному кадастру", "РУП Гомельское агентство по государственной регистрации и земельному кадастру", "РУП Гродненское агентство по государственной регистрации и земельному кадастру","РУП Минское областное агентство по государственной регистрации и земельному кадастру","РУП Минское городское агентство по государственной регистрации и земельному кадастру","ТОР Борисов"];
     const CAND=SUR.map((s,i)=>{const r=rng(i*131+7),cat=i%3===1?"Стажер":"Специалист по ТИ";return{id:i+1,fio:`${s} ${NM[i%NM.length]} ${PT[(i*3)%PT.length]}`,short:`${s} ${NM[i%NM.length][0]}.${PT[(i*3)%PT.length][0]}.`,cat,tor:TORS[i%TORS.length],exp:cat==="Стажер"?"менее 1 года":(2+Math.floor(r()*14))+" лет",edu:["Высшее, БНТУ, 2016","Высшее, БГУ, 2019","Среднее специальное, 2012","Высшее, БарГУ, 2021"][i%4],qual:cat==="Стажер"?"не проходил":"Повышение квалификации, "+(2023+i%3),test:null,comp:null,iv:0,ivOn:false,state:"none",dec:"",note:"",vio:null,ack:null,appeal:false,absent:""}});
     const ST={none:["Не приступал","bg-surface-container-low","border-outline-variant","bg-slate-400"],testing:["В процессе","bg-amber-50","border-amber-400","bg-amber-500"],review:["На проверке","bg-sky-50","border-sky-400","bg-sky-500"],ok:["Аттестован","bg-emerald-50","border-emerald-500","bg-emerald-600"],fail:["Не аттестован","bg-red-50","border-red-500","bg-red-600"],removed:["Отстранен","bg-red-50","border-red-500","bg-red-600"],absent_bad:["Не явился (без ув. причины)","bg-red-50","border-red-500","bg-red-600"],absent_ok:["Не явился (ув. причина)","bg-orange-50","border-orange-400","bg-orange-500"],refuse:["Отказ от прохождения","bg-red-50","border-red-500","bg-red-600"],appeal:["Подана апелляция","bg-purple-50","border-purple-500","bg-purple-600"]};
-    const GST={formed:["Сформирована","bg-[#4e69c3]"],done:["Аттестация проведена","bg-[#ffa12b]"],appeal:["Апелляция","bg-purple-600"],closed:["Закрыта","bg-slate-500"]};
+    const GST={formed:["Группа сформирована","bg-[#4e69c3]"],done:["Аттестация проведена","bg-[#ffa12b]"],appeal:["Апелляция","bg-purple-600"],closed:["Группа закрыта","bg-slate-500"]};
     const sk=a=>a.appeal?"appeal":a.state;
     const FINAL=["ok","fail","removed","absent_bad","absent_ok","refuse"],PRESENT=a=>!["absent_bad","absent_ok"].includes(a.state);
     const endAppeal=()=>addD(G.done,APPEAL_DAYS),can=()=>role==="chair"&&!G.signed,compLabel=a=>a.cat==="Стажер"?"Характеристика":"Качество работ";
@@ -388,14 +393,14 @@
         $("gst").textContent=sl;
         $("gst").className=`text-[10px] px-2 py-1 rounded font-black tracking-widest uppercase text-on-primary ${sb}`;
         const idx=G.status==="closed"?4:G.status==="done"||G.status==="appeal"?3:G.signed?2:G.testOn?1:0;
-        const names=["Сформирована","Тест активирован","Протокол подписан ЭЦП",G.status==="appeal"?"Апелляция":"Аттестация проведена","Закрыта"];
-        $("steps").innerHTML=names.map((n,i)=>`<li class="flex items-center gap-2"><span class="px-3 py-1 rounded-full ${i===idx?"primary-gradient text-on-primary":i<idx?"bg-primary-fixed text-primary":"bg-surface-container text-outline"}">${i<idx?"✓ ":""}${n}</span>${i<4?'<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>':""}</li>`).join("");
+        const names=["Группа сформирована","Тест активирован","Протокол подписан ЭЦП",G.status==="appeal"?"Апелляция":"Аттестация проведена","Группа закрыта"];
+        $("steps").innerHTML=names.map((n,i)=>`<li class="flex items-center gap-2"><span class="px-3 py-1 rounded-xl ${i===idx?"primary-gradient text-on-primary":i<idx?"bg-primary-fixed text-primary":"bg-surface-container-highest text-outline"}">${i<idx?"✓ ":""}${n}</span>${i<4?'<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>':""}</li>`).join("");
         const P=(k,v)=>`<div><p class="text-[11px] font-bold uppercase tracking-wider text-outline">${k}</p><p class="font-semibold">${v}</p></div>`;
-        $("params").innerHTML=P("Группа",G.id)+P("Дата и время",`${fmt(parse(G.date))} в ${G.time}`)+P("Форма и место проведения",`${G.form} (${G.place})`)+P("Вид аттестации и основание",G.kind)+P("Председатель (или заместитель)",G.chair)+P("Члены комиссии",`${G.members.join(", ")}`)+P("Приглашенные лица",`${G.membersGKI.join(", ")}`)+P("Назначенный тест",G.test)+P("Тест",G.testOn?'<span class="text-emerald-700">Тест активирован</span>':'<span class="text-outline">Не активирован</span>');
+        $("params").innerHTML=P("Группа",G.id)+P("Дата и время заседания",`${fmt(parse(G.date))} в ${G.time}`)+P("Форма и место заседания",`${G.form} (${G.place})`)+P("Вид аттестации и основание",G.kind)+P("Назначенный тест",G.test)+P("Максимальное время на прохождение теста, мин.",`${G.timeForTest}`)+P("Максимальное количество вопросов, шт.",`${G.maxCountQ}`)+P("Председатель (или заместитель)",G.chair)+P("Члены комиссии",`${G.members.join(", ")}`)+P("Приглашенные лица",`${G.membersGKI.join(", ")}`)+P("Секретарь комиссии",`${G.secretary.join(", ")}`);
         let inf="";
         if(G.signed)inf+=`<div class="mb-3 p-3 rounded-xl bg-primary-fixed text-sm">Протокол и Аттестационные листы подписаны ЭЦП Председателя АК. <b>Дата аттестации: ${fmt(G.signed)}</b> (дата подписания Протокола). Хранение в ИС — 15 лет.</div>`;
         if(G.rsti)inf+=`<div class="mb-3 p-3 rounded-xl bg-[#ffa12b]/20 text-sm space-y-1"><p><b>Данные переданы в РСТИ</b> (${fmt(G.rsti.at)}, ${G.rsti.t}): результаты, сведения Аттестационных листов и файлы подписанных документов.</p><p>Новых записей (стажёры): ${G.rsti.created}; обновлено статусов специалистов: ${G.rsti.upd} (действующая: ${G.rsti.act}, приостановленная: ${G.rsti.susp}). <button data-a="resend" class="underline font-bold text-primary">Повторить передачу</button></p></div>
-<div class="mb-3 p-3 rounded-xl ${G.status==="appeal"?"bg-purple-100 border-l-4 border-purple-600":"bg-surface-container-low"} text-sm">${G.status==="appeal"?`<b>Подана апелляция: ${G.appeals}.</b> Группа в статусе «Апелляция»: автоматическое закрытие не выполняется. Апелляционная комиссия формируется на странице «Формирование групп».`:G.status==="closed"?`<b>Группа закрыта:</b> апелляций не поступило, окно апелляции закончилось ${fmt(endAppeal())}.`:`Окно апелляции: претендентам в ЛК доступны Аттестационный лист и кнопка подачи апелляции до <b>${fmt(endAppeal())}</b> (${APPEAL_DAYS} календарных дней). Если апелляций не будет, группа автоматически перейдёт в статус «Закрыта».`}</div>`;
+<div class="mb-3 p-3 rounded-xl ${G.status==="appeal"?"bg-purple-100 border-l-4 border-purple-600":"bg-surface-container-low"} text-sm">${G.status==="appeal"?`<b>Подана апелляция: ${G.appeals}.</b> Группа в статусе «Апелляция»: автоматическое закрытие не выполняется. Апелляционная комиссия формируется на странице «Формирование групп».`:G.status==="closed"?`<b>Группа закрыта:</b> апелляций не поступило, окно апелляции закончилось ${fmt(endAppeal())}.`:`Окно апелляции: претендентам в ЛК доступны Аттестационный лист и кнопка подачи апелляции до <b>${fmt(endAppeal())}</b> (${APPEAL_DAYS} календарных дней). Если апелляций не будет, группа автоматически перейдёт в статус «Группа закрыта».`}</div>`;
         if(role!=="chair")inf+=`<div class="mb-3 p-3 rounded-xl bg-surface-container-low text-sm">Режим просмотра: ${role==="sec"?"Секретарь АК ведёт делопроизводство и формирует Протокол, но не редактирует оценки":"Администратор СА контролирует ход тестирования и видит документы без права редактирования"}.</div>`;
         $("info").innerHTML=inf;
         const act=iso(TODAY)===G.date;
@@ -412,7 +417,7 @@
     function rows(){
         $("rows").innerHTML=CAND.filter(a=>matchF(a)&&a.fio.toLowerCase().includes(q.toLowerCase())).map(a=>{const s=sk(a),[l,bg,bd,dot]=ST[s];
             const quick=!can()?"":a.state==="none"?`<button data-a="absent" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">Неявка / отказ</button>`:["testing","review","ok","fail"].includes(a.state)?`<button data-a="remove" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs text-error">Отстранить</button>`:"";
-            return`<tr class="${bg} border-l-4 ${bd} border-b border-outline-variant/20 text-sm"><td class="px-3 py-2 text-center"><b>${a.short}</b><div class="text-xs text-outline">${s==="appeal"?"":""}<span class="inline-block w-2 h-2 rounded-full ${dot} mr-1"></span>${l}</div></td><td class="py-2 pr-2 text-center">${a.cat==="Стажер"?"Стажёр":"Специалист"}</td><td class="py-2 pr-2">${a.tor}</td><td class="py-2 text-center">${a.test!=null?a.test+" / 3":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 3":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 2":"—"}</td><td class="py-2 text-center">${a.ivOn?(a.iv+" б."):"—"}${a.ivOn&&!FINAL.includes(a.state)?'<div class="text-xs text-sky-700">назначено</div>':""}</td><td class="py-2 text-center">${a.dec?`<b>${a.dec}</b>`:"—"}</td><td class="py-2 text-right whitespace-nowrap space-x-1"><button data-a="al" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">АЛ</button><button data-a="det" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">Детали</button>${quick}</td></tr>`}).join("")||`<tr><td colspan="7" class="py-8 text-center text-sm text-outline">Нет претендентов по условиям фильтра.</td></tr>`;
+            return`<tr class="${bg} border-l-4 ${bd} border-b border-outline-variant/20 text-sm"><td class="px-3 py-2 text-center"><b>${a.short}</b><div class="text-xs text-outline">${s==="appeal"?"":""}<span class="inline-block w-2 h-2 rounded-full ${dot} mr-1"></span>${l}</div></td><td class="py-2 pr-2 text-center">${a.cat==="Стажер"?"Стажёр":"Специалист"}</td><td class="py-2 pr-2">${a.tor}</td><td class="py-2 text-center">${a.test!=null?a.test+" / 3":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 3 б.":"—"}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" / 2 б.":"—"}</td><td class="py-2 text-center">${a.ivOn?(a.iv+" / 3 б."):"—"}${a.ivOn&&!FINAL.includes(a.state)?'<div class="text-xs text-sky-700">назначено</div>':""}</td><td class="py-2 text-center">${a.comp!=null?a.comp+" б.":"—"}</td><td class="py-2 text-center">${a.dec?`<b>${a.dec}</b>`:"—"}</td><td class="py-2 text-right whitespace-nowrap space-x-1"><button data-a="al" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">АЛ</button><button data-a="det" data-id="${a.id}" class="${B2} !py-1 !px-2 text-xs">Детали</button>${quick}</td></tr>`}).join("")||`<tr><td colspan="7" class="py-8 text-center text-sm text-outline">Нет претендентов по условиям фильтра.</td></tr>`;
         $("legend").innerHTML=["none","testing","review","ok","fail","appeal"].map(k=>`<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full ${ST[k][3]}"></span>${k==="fail"?"Не аттестован / Отстранен / Неявка":ST[k][0]}</span>`).join("")}
     const byId=id=>CAND.find(a=>a.id===+id);
     /* ---- явка ---- */
@@ -464,7 +469,7 @@ ${G.signed&&["ok","fail","removed"].includes(a.state)&&!a.ack?`<div class="mt-3 
 <div class="flex justify-end mt-4"><button data-a="close" class="${B2}">Закрыть</button></div>`)}
     /* ---- Протокол ---- */
     function openProt(){const c=counts(),R=(k,v)=>`<p><b>${k}:</b> ${v}</p>`,vio=CAND.filter(a=>a.vio);
-        openM(`<h2 class="text-headline-md font-bold mb-3">Протокол заседания Аттестационной комиссии</h2><div class="text-sm space-y-1 mb-3">${R("Номер","ПА-"+G.id.replace("Гр-",""))}${R("Дата",G.signed?fmt(G.signed)+" (дата подписания ЭЦП)":fmt(parse(G.date))+" (проект, дата аттестации — дата подписания ЭЦП)")}${R("Время",G.time)}${R("Место",G.form+", "+G.place)}${R("Вид аттестации",G.kind)}${R("Состав АК","председатель "+G.chair+"; члены: "+G.members.join(", ")+"; секретарь "+G.sec)}${R("Результаты голосования","единогласно (демо-значение)")}${R("Итого","явилось "+c.pr+", аттестовано "+c.ok+", не аттестовано "+(c.fail+c.rem)+", не явилось "+c.abs)}</div>
+        openM(`<h2 class="text-headline-md font-bold mb-3">Протокол заседания Аттестационной комиссии</h2><div class="text-sm space-y-1 mb-3">${R("Номер","ПА-"+G.id.replace("Гр-",""))}${R("Дата",G.signed?fmt(G.signed)+" (дата подписания ЭЦП)":fmt(parse(G.date))+" (проект, дата аттестации — дата подписания ЭЦП)")}${R("Время",G.time)}${R("Место",G.form+", "+G.place)}${R("Вид аттестации",G.kind)}${R("Состав АК","председатель "+G.chair+"; члены: "+G.members.join(", ")+"; секретарь "+G.sec)}${R("Результаты голосования","единогласно")}${R("Итого","явилось "+c.pr+", аттестовано "+c.ok+", не аттестовано "+(c.fail+c.rem)+", не явилось "+c.abs)}</div>
 <div class="overflow-auto cs max-h-64 mb-3"><table class="w-full text-xs"><thead><tr class="text-left text-outline uppercase"><th class="py-1">Претендент</th><th>Тест</th><th>Хар./Кач.</th><th>Собес.</th><th>Решение</th></tr></thead><tbody>${CAND.map(a=>`<tr class="border-t border-outline-variant/30"><td class="py-1">${a.short}</td><td>${a.test??"—"}</td><td>${a.comp??"—"}</td><td>${a.ivOn?a.iv:"—"}</td><td>${a.dec||ST[sk(a)][0]}</td></tr>`).join("")}</tbody></table></div>
 ${vio.length?`<p class="text-sm font-bold mb-1">Отметки об отстранениях</p><ul class="list-disc pl-5 text-sm mb-3">${vio.map(a=>`<li>${a.short}: ${esc(a.vio.type)} — ${esc(a.vio.desc)}</li>`).join("")}</ul>`:""}
 <p class="text-xs text-outline mb-3">Формирует Секретарь АК. Подписывается ЭЦП Председателя АК. Хранится в ИС 15 лет.</p><div class="flex justify-end"><button data-a="close" class="${B2}">Закрыть</button></div>`)}
