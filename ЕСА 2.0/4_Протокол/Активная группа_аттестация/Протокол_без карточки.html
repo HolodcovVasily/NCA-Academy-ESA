@@ -443,6 +443,25 @@
 <div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="removeOk" class="${B1}">Отстранить</button></div>`)}
     function saveRemove(){const a=cur,v=$("rv").value,d=$("rd").value.trim(),er=[];if(!v)er.push("Выберите тип нарушения.");if(!d)er.push("Опишите нарушение.");if(!$("rc").checked)er.push("Подтвердите нарушение.");if(er.length)return showErr(er);
         a.state="removed";a.dec="Не аттестован. Отстранен от аттестации";a.vio={type:v,desc:d,until:addM(TODAY,REINSTATE_M)};closeM();toast("Претендент отстранён, сессия заблокирована");render()}
+
+    const TEST={name:"Аттестация специалистов по ТИ 22.04.2026",q:40, min:60};
+    function openAct() {
+        openM(`<div class="flex items-start justify-between gap-2 mb-5"><h2 class="text-headline-md font-bold">Активировать аттестационный тест</h2>
+    <button data-a="close" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container-high" arial-label="Закрыть">
+    <span class="material-symbols-outlined">close</span>
+    </button></div>
+<p class="text-sm text-on-surface mb-4">Будет открыт доступ к тесту "${TEST.name}" для явившихся претендентов группы.</p>
+<div class="p-3 rounded-lg bg-sky-50 border border-sku-20 text-xs text-sky-800 mb-4">${TEST.q} вопросов ${TEST.min} минут. После запуска теста время прохождения каждого претендента будет учитываться автоматически. </div>
+<label class="flex items-center gap-2 texts-xs mb-5">
+<input type="checkbox" id="actc"  class="rounded">Подтверждаю готовность комиссии к началу тестирования.</label>
+<div class="flex justify-end gap-2 border-t borderooutline-variant/30 pt-4 -mx-6 px-6">
+<button data-a="close" class="${B2}">Отмена</button>
+<button data-a="actOk" id="actb" class="${B1}">Подтвердить</button>
+</div>`);
+    $("actc").onchange=e=>{$(actb).disabled=!e.target.checked}};
+
+
+
     /* ---- собеседование и решение ---- */
     function openDec(id){const a=byId(id),meet=a.test>=THR.test&&a.comp>=THR.comp;cur=a;
         openM(`<h2 class="text-headline-md font-bold mb-1">Результат и решение АК: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-3">Тест: ${a.test}, ${compLabel(a).toLowerCase()}: ${a.comp}. Пороговые баллы по Матрице: тест ≥ ${THR.test}, ${compLabel(a).toLowerCase()} ≥ ${THR.comp}. ${meet?"Пороги достигнуты.":"Пороги не достигнуты."}</p>
@@ -456,18 +475,8 @@
         closeM();
         toast("Решение АК внесено");
         render()}
-    /* ---- детали ---- */
-//     function openDet(id){const a=byId(id),s=sk(a);
-//         cur=a;
-//         const acts=!can()?`<p class="text-sm text-outline">Редактирование недоступно: ${G.signed?"Протокол уже подписан ЭЦП":"требуется роль Председателя АК"}.</p>`:
-//             [a.state==="none"?`<button data-a="absent" data-id="${a.id}" class="${B2} text-error">Отметить неявку / отказ</button>`:"",a.test!=null&&!a.ivOn?`<button data-a="iv" data-id="${a.id}" class="${B2}">Назначить собеседование</button>`:"",a.test!=null?`<button data-a="dec" data-id="${a.id}" class="${B1}">Внести результат и решение</button>`:"",["testing","review","ok","fail"].includes(a.state)?`<button data-a="remove" data-id="${a.id}" class="${B2} text-error">Отстранить</button>`:""].join(" ");
-//         const R=(k,v)=>`<div class="flex justify-between gap-3 py-1 border-b border-outline-variant/20 text-sm"><span class="text-outline">${k}</span><span class="font-semibold text-right">${v}</span></div>`;
-//         openM(`<div class="flex justify-between gap-2 mb-3"><h2 class="text-headline-md font-bold">${a.fio}</h2><span class="${ST[s][3]} text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider h-fit">${ST[s][0]}</span></div>
-// ${R("Должность",a.cat==="Стажер"?"Стажёр":"Специалист по ТИ")}${R("Организация",a.tor)}${R("Тест",a.test!=null?a.test+" / 100":"—")}${R(compLabel(a),a.comp!=null?a.comp+" / 100":"—")}${R("Собеседование",a.ivOn?a.iv+" б.":"не назначено")}${R("Решение",a.dec||"—")}${a.note?R("Примечание",esc(a.note)):""}${a.vio?R("Нарушение",esc(a.vio.type)+": "+esc(a.vio.desc))+R("Повторный допуск","не ранее "+fmt(a.vio.until)):""}${a.appeal?R("Апелляция","подана"):""}
-// <div class="flex flex-wrap gap-2 justify-end mt-4">${acts}<button data-a="close" class="${B2}">Закрыть</button></div>`)}
 
     /* ---- Аттестационный лист ---- */
-
     function openAL(id){const a=byId(id);cur=a;const fin=FINAL.includes(a.state);
         const R=(k,v)=>`<div class="flex justify-between gap-3 py-1 border-b border-outline-variant/20 text-sm"><span class="text-outline">${k}</span><span class="font-semibold text-right">${v}</span></div>`;
         const acts=!can()
@@ -506,7 +515,8 @@ ${vio.length?`<p class="text-sm font-bold mb-1">Отметки об отстра
         if(b.id==="dApp"){const x=byId($("dApc").value);if(!x)return;x.appeal=true;G.appeals++;G.status="appeal";toast("Получена апелляция: "+x.short+". Статус группы: «Апелляция»");render();return}
         if(b.id==="d10"){TODAY=addD(TODAY,10);$("demo").value=iso(TODAY);render();return}
         if(a==="close")closeM();
-        else if(a==="activate"){G.testOn=true;CAND.forEach(x=>{if(x.state==="none")x.state="testing"});toast("Тест активирован: претендентам открыт доступ в личных кабинетах");render()}
+        else if(a==="activate")openAct();
+        else if(a==="actOk"){if(!$("actc").checked)return; G.testOn=true; CAND.forEach(x=>{if(x.state==="none")x.state="testing"});closeM();toast("Тест активирован: претендентам открыт доступ в личных кабинетах");render()}
         else if(a==="sign")openSign();
         else if(a==="signOk"){G.signed=TODAY;CAND.forEach(x=>{});closeM();toast("Протокол и Аттестационные листы подписаны ЭЦП");render()}
         else if(a==="finish"){G.done=TODAY;G.status="done";rstiPush();toast("Данные переданы в РСТИ. Статус группы: «Аттестация проведена»");render()}
