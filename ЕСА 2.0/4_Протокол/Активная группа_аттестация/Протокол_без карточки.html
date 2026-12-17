@@ -377,7 +377,7 @@
         $("modal").innerHTML="";
         cur=null}
     let cur=null;
-    const BTN="px-4 py-2 rounded-lg font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed",B2=`bg-surface-container-high hover:bg-surface-container-highest ${BTN}`,B1=`primary-gradient text-on-primary hover:scale-[1.02] transition-all ${BTN}`;
+    const BTN="px-4 py-2 rounded-lg font-bold text-label-md disabled:opacity-40 disabled:cursor-not-allowed",B2=`bg-surface-container-high border border-outline-variant text-on-surface hover:bg-surface-variant rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-all ${BTN}`,B1=`primary-gradient text-on-primary hover:scale-[1.02] transition-all ${BTN}`;
     const lab=(t,h)=>`<label class="block"><span class="block text-[11px] font-bold uppercase tracking-wider text-outline mb-1">${t}</span>${h}</label>`;
     const errBox=()=>`<div id="merr" class="hidden mb-3 p-3 rounded-lg bg-error-container border-l-4 border-error text-sm text-on-error-container space-y-1"></div>`;
     const showErr=er=>{const b=$("merr");b.innerHTML=er.map(e=>`<p>${e}</p>`).join("");b.classList.remove("hidden")};
@@ -491,11 +491,11 @@
                     </div>
                 </div>
             </div>
-            <div class="p-3 rounded-lg bg-sky-50 border border-sku-20 text-xs text-sky-800 mb-4">
+            <div class="p-3 rounded-lg bg-sky-50 border border-sku-20 text-xs text-primary mb-4">
             <p>После запуска теста время прохождения каждого претендента будет учитываться автоматически. </p>
             </div>
             <label class="flex items-center gap-4 texts-xs mb-5">
-<input type="checkbox" id="actc"  class="rounded" > Подтверждаю готовность комиссии к началу тестирования.</label>
+<input type="checkbox" id="actc"  class="rounded" > Подтверждаю готовность комиссии и претендентов к началу тестирования.</label>
 <div class="pt-4 bg-surface/50 border-t border-surface-container flex justify-end gap-4">
 <button data-a="close" class="${B2}">Отмена</button>
 <button data-a="actOk" id="actb" class="${B1}" >Подтвердить</button>
