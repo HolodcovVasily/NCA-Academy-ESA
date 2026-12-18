@@ -431,10 +431,18 @@
         }
     const byId=id=>CAND.find(a=>a.id===+id);
     /* ---- явка ---- */
-    function openAbsent(id){const a=byId(id);cur=a;openM(`<h2 class="text-headline-md font-bold mb-1">Явка: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-4">Статус проставляется до старта теста.</p>
-<div class="space-y-2 mb-3 text-sm">${[["absent_bad","Неаттестован (неявка без уважительной причины)","Фиксируется в Протоколе."],["absent_ok","Неявка по уважительной причине","Проходит аттестацию в следующий плановый период автоматически, новая заявка не подаётся."],["refuse","Неаттестован (отказ от прохождения)","Фиксируется в Протоколе."]].map(([v,t,d],i)=>`<label class="flex gap-2 p-3 rounded-lg bg-surface-container-low cursor-pointer"><input type="radio" name="ab" value="${v}" class="mt-1 text-primary focus:ring-primary" ${i?"":"checked"}><span><b>${t}</b><span class="block text-xs text-outline">${d}</span></span></label>`).join("")}</div>
-<div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="absentOk" class="${B1}">Сохранить</button></div>`)}
-    function saveAbsent(){const a=cur,v=document.querySelector('input[name=ab]:checked').value;a.state=v;a.dec=v==="absent_ok"?"Неявка (уважительная причина)":"Не аттестован";a.note=v==="absent_ok"?"Перенос на следующий плановый период":v==="absent_bad"?"Неявка без уважительной причины":"Отказ от прохождения";closeM();toast(v==="absent_ok"?"Претендент автоматически перенесён в следующий период":"Статус зафиксирован");render()}
+    function openAbsent(id){const a=byId(id);cur=a;openM(`
+
+<div class="flex items-start justify-between gap-2 mb-5">
+<h2 class="text-headline-md font-bold mb-1">Явка претендента: ${a.short}</h2>
+    <button data-a="close" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container-high" arial-label="Закрыть">
+        <span class="material-symbols-outlined">close</span>
+    </button>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Неявка проставляется до активации теста.</p>
+<div class="space-y-2 mb-3 text-sm">${[["absent_bad","Не аттестован (неявка без уважительной причины)","Фиксируется в Протоколе."],["absent_ok","Неявка по уважительной причине","Проходит аттестацию в следующий плановый период автоматически, новая заявка не подаётся."],["refuse","Не аттестован (отказ от прохождения)","Фиксируется в Протоколе."]].map(([v,t,d],i)=>`<label class="flex gap-2 p-3 rounded-lg bg-surface-container-low cursor-pointer"><input type="radio" name="ab" value="${v}" class="mt-1 text-primary focus:ring-primary" ${i?"":"checked"}><span><b>${t}</b><span class="block text-xs text-outline">${d}</span></span></label>`).join("")}</div>
+<div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="absentOk" class="${B1}">Подтвердить</button></div>`)}
+    function saveAbsent(){const a=cur,v=document.querySelector('input[name=ab]:checked').value;a.state=v;a.dec=v==="absent_ok"?"Неявка (уважительная причина)":"Не аттестован";a.note=v==="absent_ok"?"Перенос на следующий плановый период":v==="absent_bad"?"Неявка без уважительной причины":"Отказ от прохождения";closeM();toast(v==="absent_ok"?"Претендент автоматически будет перенесён в следующий период":"Статус зафиксирован");render()}
     /* ---- отстранение ---- */
     const VIO=["Использование средств связи","Использование справочной литературы","Помощь сторонних лиц","Нарушение правил прокторинга"];
     function openRemove(id){const a=byId(id);cur=a;openM(`<h2 class="text-headline-md font-bold mb-1">Отстранить претендента: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-4">Основание: п. 33 Положения. Сессия претендента будет заблокирована.</p>
