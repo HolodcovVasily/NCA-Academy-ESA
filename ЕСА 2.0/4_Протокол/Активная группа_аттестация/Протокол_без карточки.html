@@ -444,9 +444,17 @@
 <div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="absentOk" class="${B1}">Подтвердить</button></div>`)}
     function saveAbsent(){const a=cur,v=document.querySelector('input[name=ab]:checked').value;a.state=v;a.dec=v==="absent_ok"?"Неявка (уважительная причина)":"Не аттестован";a.note=v==="absent_ok"?"Перенос на следующий плановый период":v==="absent_bad"?"Неявка без уважительной причины":"Отказ от прохождения";closeM();toast(v==="absent_ok"?"Претендент автоматически будет перенесён в следующий период":"Статус зафиксирован");render()}
     /* ---- отстранение ---- */
-    const VIO=["Использование средств связи","Использование справочной литературы","Помощь сторонних лиц","Нарушение правил прокторинга"];
-    function openRemove(id){const a=byId(id);cur=a;openM(`<h2 class="text-headline-md font-bold mb-1">Отстранить претендента: ${a.short}</h2><p class="text-sm text-on-surface-variant mb-4">Основание: п. 33 Положения. Сессия претендента будет заблокирована.</p>
-<div class="space-y-3 mb-3">${lab("Тип нарушения",`<select id="rv" class="inp"><option value="">Выберите тип</option>${VIO.map(v=>`<option>${v}</option>`).join("")}</select>`)}${lab("Описание нарушения (обязательно)",`<textarea id="rd" rows="3" class="inp"></textarea>`)}
+    const VIO=["Использование средств связи","Использование справочной литературы","Помощь сторонних лиц, смена посадочного места","Нарушение правил прокторинга","Иное"];
+    function openRemove(id){const a=byId(id);cur=a;openM(`
+
+<div class="flex items-start justify-between gap-2 mb-5">
+<h2 class="text-headline-md font-bold mb-1">Отстранить претендента: ${a.short}</h2>
+    <button data-a="close" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container-high" arial-label="Закрыть">
+        <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+<p class="text-sm text-on-surface-variant mb-4">Отстраненный претендент считается неаттестованным и может быть допущен к повторной аттестации не ранее чем через 6 (шесть) месяцев со дня отстранения.</p>
+<div class="space-y-3 mb-3">${lab("Тип нарушения",`<select id="rv" class="inp"><option value="">Выберите тип</option>${VIO.map(v=>`<option>${v}</option>`).join("")}</select>`)}${lab("Описание нарушения",`<textarea id="rd" rows="3" class="inp"></textarea>`)}
 <label class="flex gap-2 text-sm"><input type="checkbox" id="rc" class="rounded text-primary focus:ring-primary mt-0.5">Подтверждаю, что нарушение выявлено и зафиксировано</label></div>${errBox()}
 <div class="flex justify-end gap-2"><button data-a="close" class="${B2}">Отмена</button><button data-a="removeOk" class="${B1}">Отстранить</button></div>`)}
     function saveRemove(){const a=cur,v=$("rv").value,d=$("rd").value.trim(),er=[];if(!v)er.push("Выберите тип нарушения.");if(!d)er.push("Опишите нарушение.");if(!$("rc").checked)er.push("Подтвердите нарушение.");if(er.length)return showErr(er);
