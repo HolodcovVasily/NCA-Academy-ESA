@@ -129,7 +129,6 @@
                 </div>
                 <button onclick="window.location.href='./Результаты за период/Результаты.html'" class="px-4 py-2 text-sm font-semibold border border-outline-variant text-on-surface hover:bg-surface-variant transition-colors rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant hover:scale-[1.02] active:scale-[0.98] transition-all">
                     <span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
-                    <!--        <span class="material-symbols-outlined" data-icon="picture_as_pdf">print</span>-->
                     Результаты за период
                 </button>
             </div>
@@ -350,7 +349,7 @@
     const THR={test:65,comp:60,min:60},APPEAL_DAYS=3,REINSTATE_M=6;
     let TODAY=parse("2026-12-11"),role="chair",q="",fs="";
     const ROLES={chair:["Председатель","Дубков А.В."],admin:["Администратор СА","Давыдович Ю.В."]};
-    const G={id:"А-2026-50/1",week:"50 неделя: 07.12.2026 – 13.12.2026",date:"2026-12-11",time:"10:00",timeForTest:"60",maxCountQ:"40",form:"Очная",place:"г. Минск, ул. Краснозвездная, 12",kind:"Очередная (Приказ НКА от 15.10.2025 № 845)",chair:"Дубков А.В.",members:["Манак Е.С.","Шведова Н.С.","Давыдович Ю.В."],membersGKI:["-"],secretary:["Давыдович Ю.В."],test:"Аттестация специалистов по ТИ 22.04.2026",status:"formed",testOn:false,signed:null,done:null,rsti:null,appeals:0};
+    const G={id:"А-2026-50/1",week:"50 неделя: 07.12.2026 – 13.12.2026",date:"2026-12-11",time:"10:00",timeForTest:"60",maxCountQ:"40",form:"Очная",place:"г. Минск, ул. Краснозвездная, 12",kind:"Очередная (Приказ НКА от 15.10.2025 № 845)",chair:"Дубков А.В.",members:["Манак Е.С.","Шведова Н.С.","Давыдович Ю.В."],membersGKI:["-"],sec:["Давыдович Ю.В."],test:"Аттестация специалистов по ТИ 22.04.2026",status:"formed",testOn:false,signed:null,done:null,rsti:null,appeals:0};
     const SUR=["Иванов","Петров","Сидоров","Козлов","Смирнов","Новиков","Морозов","Волков","Соловьёв","Васильев","Зайцев","Павлов","Семёнов","Голубев","Виноградов","Богданов","Воробьёв","Фёдоров","Михайлов","Беляев","Тарасов","Белов","Комаров","Орлов","Киселёв"];
     const NM=["Игорь","Пётр","Сергей","Анна","Мария","Олег","Елена","Андрей","Наталья","Дмитрий","Ольга","Алексей","Татьяна"],PT=["Иванович","Петрович","Сергеевич","Андреевна","Олеговна","Дмитриевич","Алексеевна"];
     const TORS=["РУП Минское областное агентство по государственной регистрации и земельному кадастру", "РУП Брестское агентство по государственной регистрации и земельному кадастру","РУП Витебское агентство по государственной регистрации и земельному кадастру", "РУП Гомельское агентство по государственной регистрации и земельному кадастру", "РУП Гродненское агентство по государственной регистрации и земельному кадастру","РУП Минское областное агентство по государственной регистрации и земельному кадастру","РУП Минское городское агентство по государственной регистрации и земельному кадастру"];
@@ -371,7 +370,7 @@
     const endAppeal=()=>addD(G.done,APPEAL_DAYS),can=()=>role==="chair"&&!G.signed,compLabel=a=>a.cat==="Стажер"?"Характеристика":"Качество работ";
     const okText=a=>a.cat==="Стажер"?"Признан получившим право на выполнение работ":"Присвоена (подтверждена) квалификационная категория";
     const toast=t=>{const e=$("toast");e.textContent=t;e.classList.replace("opacity-0","opacity-100");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.replace("opacity-100","opacity-0"),3600)};
-    function openM(h){$("modal").innerHTML=`<div class="bg-surface-container-lowest rounded-xl w-full max-w-xl p-6 max-h-[90vh] overflow-auto cs shadow-xl">${h}</div>`;$("modal").classList.remove("hidden")}
+    function openM(h,w="max-w-xl", c="p-6 max-h-[90vh] overflow-auto cs", st=""){$("modal").innerHTML=`<div style="${st}" class="bg-surface-container-lowest rounded-xl w-full ${w} ${c} shadow-xl">${h}</div>`;$("modal").classList.remove("hidden")}
     function closeM(){
         $("modal").classList.add("hidden");
         $("modal").innerHTML="";
@@ -406,7 +405,7 @@
         const names=["Группа сформирована","Тест активирован","Протокол подписан ЭЦП",G.status==="appeal"?"Апелляция":"Аттестация проведена","Группа закрыта"];
         $("steps").innerHTML=names.map((n,i)=>`<li class="flex items-center gap-2"><span class="px-3 py-1 rounded-xl ${i===idx?"bg-green-500 text-on-primary":i<idx?"bg-primary-fixed text-primary":"bg-surface-container-highest text-outline"}">${i<idx?"✓ ":""}${n}</span>${i<4?'<span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span>':""}</li>`).join("");
         const P=(k,v)=>`<div><p class="text-[11px] font-bold uppercase tracking-wider text-outline">${k}</p><p class="font-semibold">${v}</p></div>`;
-        $("params").innerHTML=P("Группа",G.id)+P("Дата и время заседания",`${fmt(parse(G.date))} в ${G.time}`)+P("Форма и место заседания",`${G.form} (${G.place})`)+P("Вид аттестации и основание",G.kind)+P("Назначенный тест",G.test)+P("Максимальное время на прохождение теста, мин.",`${G.timeForTest}`)+P("Максимальное количество вопросов, шт.",`${G.maxCountQ}`)+P("Председатель (или заместитель)",G.chair)+P("Члены комиссии",`${G.members.join(", ")}`)+P("Приглашенные лица",`${G.membersGKI.join(", ")}`)+P("Секретарь комиссии",`${G.secretary.join(", ")}`);
+        $("params").innerHTML=P("Группа",G.id)+P("Дата и время заседания",`${fmt(parse(G.date))} в ${G.time}`)+P("Форма и место заседания",`${G.form} (${G.place})`)+P("Вид аттестации и основание",G.kind)+P("Назначенный тест",G.test)+P("Максимальное время на прохождение теста, мин.",`${G.timeForTest}`)+P("Максимальное количество вопросов, шт.",`${G.maxCountQ}`)+P("Председатель (или заместитель)",G.chair)+P("Члены комиссии",`${G.members.join(", ")}`)+P("Приглашенные лица",`${G.membersGKI.join(", ")}`)+P("Секретарь комиссии",`${G.sec.join(", ")}`);
         let inf="";
         if(G.signed)inf+=`<div class="mb-2 flex justify-start gap-4 p-4 bg-primary-fixed text-sm">Протокол и Аттестационные листы подписаны ЭЦП Председателя АК. <b>Дата аттестации: ${fmt(G.signed)}</b> (дата подписания Протокола). Хранение в ИС — 15 лет.</div>`;
         if(G.rsti)inf+=`<div class="mb-3 p-3 rounded-xl bg-[#ffa12b]/20 text-sm space-y-1"><p><b>Данные переданы в РСТИ</b> (${fmt(G.rsti.at)}, ${G.rsti.t}): результаты, сведения Аттестационных листов и файлы подписанных документов.</p><p>Новых записей (стажёры): ${G.rsti.created}; обновлено статусов специалистов: ${G.rsti.upd} (действующая: ${G.rsti.act}, приостановленная: ${G.rsti.susp}).</p></div>
@@ -536,25 +535,144 @@
         render()}
 
     /* ---- Аттестационный лист ---- */
-    function openAL(id){const a=byId(id);cur=a;const fin=FINAL.includes(a.state);
-        const R=(k,v)=>`<div class="flex justify-between gap-3 py-1 border-b border-outline-variant/20 text-sm"><span class="text-outline">${k}</span><span class="font-semibold text-right">${v}</span></div>`;
-        const acts=!can()
-            ?`<p class="text-xs text-outline mr-auto self-center">Редактирование не доступно: ${G.signed?"Протокол уже подписан ЭЦП":"требуется роль Председателя АК"}.</p>`
-            :a.test!=null
-                ?`${!a.ivOn?`<button data-a="iv" data-id="${a.id}" class="${B2}"> Назначить собеседование</button>`:""}<button data-a="dec" data-id="${a.id}" class="${B2}">Внести результат и решение</button>`: "";
-        const ack=a.ack?(a.ack.ok?`Ознакомлен(а): ${fmt(a.ack.d)} ${a.ack.t}`:`Отказ от ознакомления: ${fmt(a.ack.d)} ${a.ack.t}`):"Ожидает ознакомления";
-        openM(`<h2 class="text-headline-md font-bold mb-1">Аттестационный лист</h2><p class="text-sm text-on-surface-variant mb-3">${a.fio} · ${ST[sk(a)][0]}· ${G.id}${G.signed?"":" · черновик (подписывается ЭЦП вместе с Протоколом)"}</p>
-<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-2">Сведения</p>${R("Должность",a.cat==="Стажер"?"Стажёр":"Специалист по ТИ")}${R("Стаж",a.exp)}${R("Организация по регистрации",a.tor)}
-<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Образование и повышение квалификации</p>${R("Образование",a.edu)}${R("Последнее повышение квалификации",a.qual)}
-<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Оценки</p>${R(a.cat==="Стажер"?"Балл за характеристику":"Балл за проверку качества работ",a.comp!=null?a.comp:"—")}${R("Балл за тест",a.test!=null?a.test:"—")}${R("Балл за собеседование",a.iv+(a.ivOn?"":" (не проводилось)"))}
-<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Решение АК</p>${R("Решение",fin&&a.dec?a.dec+(a.state==="ok"?": "+okText(a):""):"Решение ещё не принято")}${R("Дата аттестации",G.signed?fmt(G.signed):"определяется датой подписания Протокола")}
-${a.note||a.vio||a.appeal?`<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Дополнительно</p>${a.note?R("Примечание",esc(a.note)):""}${a.vio?R("Нарушение",esc(a.vio.type)+": "+esc(a.vio.desc))+R("Повторный допуск","не ранее "+fmt(a.vio.until)):""}${a.appeal?R("Апелляция","подана"):""}`:""}
-<p class="text-[11px] font-bold uppercase tracking-widest text-outline mt-3">Ознакомление претендента</p>${R("Отметка",ack)}
-${G.signed&&["ok","fail","removed"].includes(a.state)&&!a.ack?`<div class="mt-3 p-2 border border-dashed border-outline rounded-lg text-xs"><span class="font-bold uppercase text-outline">Демо: личный кабинет претендента</span><div class="flex flex-wrap gap-2 mt-2"><button data-a="ack1" class="${B2} !py-1 text-xs">С аттестационным листом ознакомлен(а)</button><button data-a="ack0" class="${B2} !py-1 text-xs">Отказаться от ознакомления</button></div></div>`:""}
-<div class="flex flex-wrap gap-2 justify-end mt-4">${acts}<button data-a="close" class="${B2}">Закрыть</button></div>`)}
+    /* данные для АЛ: по id претендента */
+    function ext(a){const r=rng(a.id*977+13),pd=n=>String(n).padStart(2,"0");
+        const bd=`${pd(1+Math.floor(r()*28))}.${pd(1+Math.floor(r()*12))}.${1978+Math.floor(r()*20)}`,hire=`${pd(1+Math.floor(r()*28))}.${pd(1+Math.floor(r()*12))}.${a.cat==="Стажер"?2026:2015+Math.floor(r()*10)}`;
+        return{bd,hire,osp:`Отдел технической инвентаризации № ${1+a.id%4}`,pos:a.cat==="Стажер"?"Стажёр":"Специалист по технической инвентаризации "+(1+a.id%3)+" категории",
+            dip:`${["КИ","МН","ВС","АВ"][a.id%4]} № ${100000+Math.floor(r()*899999)} от ${pd(1+Math.floor(r()*28))}.${pd(1+Math.floor(r()*12))}.${2010+Math.floor(r()*12)}`,
+            spec:["Промышленное и гражданское строительство / Инженер","Землеустройство / Инженер","Геодезия / Инженер-геодезист","Экономика и управление / Экономист"][a.id%4],
+            train:a.cat==="Стажер"?"не проходил":`Программа «Современные методы ТИ», Центр подготовки ГКИ, 72 ч. (Свид. № ${4000+a.id})`,
+            order:"Приказ Республиканской организации от 15.09.2026 № 84-к",cert:"00"+(48192341+a.id*7),certTo:"15.10.2027",
+            qi:(1.2+r()*1.2).toFixed(2),qp:`Протокол проверки качества от 10.09.2026 № ${10+a.id%9}`,ch:a.comp!=null?(a.comp>=THR.comp?"1 балл (положительная)":"0 баллов (отрицательная)"):"—",
+            extra:a.id%5===0,reason:["По решению руководителя организации по регистрации","По результатам проверки качества работ","По обращению специалиста"][a.id%4],orderDate:"15.09.2026",orderNo:"84-к",
+            chs:50+Math.floor(r()*50),rep:50+Math.floor(r()*50),sn:a.fio.split(" ")[0]}}
+    const TQ=[["Что является основной целью технической инвентаризации?", ["Определение налоговой ставки", "Получение сведений о технических и количественных характеристиках объекта", "Оценка рыночной стоимости", "Выдача разрешения на строительство"], 1],
+        ["Какой документ составляется по результатам обследования капитального строения?", ["Технический паспорт", "Акт приёмки", "Справка о составе семьи", "Смета"], 0],
+        ["Как определяется общая площадь помещения?", ["По внешним обмерам стен", "По внутренним обмерам, без учёта площади балконов", "По данным договора", "По кадастровой стоимости"], 1],
+        ["Когда проводится повторная техническая инвентаризация?", ["Только по решению суда", "Раз в год обязательно", "При изменении технических характеристик объекта", "После смены собственника без исключений"], 2],
+        ["Какая точность обмеров линейных размеров допускается при инвентаризации?", ["±1 м", "±0,01 м", "±0,1 м", "Точность не регламентируется"], 1],
+        ["Кто несёт ответственность за достоверность внесённых в паспорт сведений?", ["Собственник объекта", "Специалист, проводивший инвентаризацию", "Органы местной власти", "Заказчик работ"], 1],
+        ["Что относится к самовольным постройкам при инвентаризации?", ["Объекты, построенные по проекту", "Объекты без разрешительной документации", "Только временные строения", "Здания старше 50 лет"], 1],
+        ["В какой срок организация обязана передать сведения в регистр после завершения работ?", ["В течение 30 дней", "В сроки, установленные законодательством", "Не позднее года", "Срок не установлен"], 1],
+        ["Какие сведения обязательны в техническом паспорте?", ["Только адрес", "Адрес, назначение, площади, год постройки, инженерное оборудование", "Только фотографии", "Сведения о доходах владельца"], 1],
+        ["Что фиксируется на поэтажном плане?", ["Только внешние стены", "Конфигурация помещений и их назначение", "Стоимость отделки", "Список жильцов"], 1],
+        ["Как учитываются лоджии и балконы при расчёте площади?", ["Включаются полностью", "Не учитываются", "С понижающим коэффициентом", "Только застеклённые"], 2],
+        ["Что обязан сделать специалист при несоответствии данных документов фактическому состоянию?", ["Принять данные документов", "Зафиксировать фактическое состояние и отразить расхождение", "Отказаться от работ", "Передать вопрос заказчику без записей"], 1],
+        ["Какой инструмент допускается для линейных обмеров?", ["Поверенный измерительный инструмент", "Любая рулетка", "Шагомер", "Расчёт по фото"], 0],
+        ["Что означает износ конструктивного элемента?", ["Потеря стоимости", "Степень утраты первоначальных эксплуатационных свойств", "Возраст элемента", "Срок гарантии"], 1],
+        ["Кто допускается к аттестации как специалист по технической инвентаризации?", ["Любой гражданин", "Лицо, соответствующее требованиям к образованию и стажу", "Только руководитель организации", "Только выпускник профильного вуза"], 1],
+        ["Как оформляется результат инвентаризации нежилого помещения?", ["Устной справкой", "Техническим паспортом по установленной форме", "Письмом заказчику", "Заметкой в журнале"], 1],
+        ["Что такое изолированное помещение?", ["Помещение без окон", "Помещение, ограниченное строительными конструкциями и имеющее самостоятельный выход", "Любая комната", "Подвал"], 1],
+        ["Что необходимо при обследовании скрытых конструкций?", ["Не обследовать", "Использовать доступные документы и обследовать доступные части", "Вскрывать за счёт специалиста", "Пропускать запись"], 1],
+            ["Какой масштаб обычно применяется для поэтажных планов?", ["1:5", "1:100 или 1:200", "1:10000", "Без масштаба"], 1],
+            ["Как отражаются перепланировки?", ["Не отражаются", "Отражаются как фактическое состояние с отметкой об отсутствии документов при их отсутствии", "Только по заявлению соседей", "Только в примечании к цене"], 1],
+        ["Что является результатом аттестации специалиста?", ["Только оценка за тест", "Решение аттестационной комиссии, оформленное протоколом и аттестационным листом", "Устная рекомендация", "Приказ о приёме на работу"], 1],
+            ["Сколько времени хранится Аттестационный лист в системе?", ["5 лет", "10 лет", "15 лет", "Бессрочно"], 2],
+        ["Что происходит при выявлении нарушения во время тестирования?", ["Ничего", "Претендент может быть отстранён от аттестации", "Тест засчитывается автоматически", "Тест переносится на год"], 1],
+            ["Что фиксируется в протоколе заседания аттестационной комиссии?", ["Только фамилии", "Состав комиссии, результаты оценки и решение по каждому претенденту", "Только баллы теста", "Только дата"], 1]],
+        TU=[["Гражданский кодекс. Структурная единица, текст", "Ссылка на документ"],
+            ["Закон о государственной регистрации. Структурная единица, текст", "Ссылка на документ"],
+            ["Инструкция о кадастровых номерах. Структурная единица, текст", "Ссылка на документ"],
+            ["Инструкция о порядке ведения адресной системы. Структурная единица, текст", "Ссылка на документ"],
+            ["Инструкция № 11. Структурная единица, текст", "Ссылка на документ"],
+            ["Кодекс Республики Беларусь о земле. Структурная единица, текст", "Ссылка на документ"],
+            ["Инструкция об инвентарных номерах. Структурная единица, текст", "Ссылка на документ"]];
+    /* отчёт о прохождении теста: демо-данные по претенденту */
+    function testRep(a){const N=40,c=Math.round(a.test/100*N),w=N-c,r=rng(a.id*313+5);
+        const pool=[...Array(N)].map((_,i)=>i+1);for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+        const nums=pool.slice(0,w).sort((x,y)=>x-y);
+        const wr=nums.map((n,i)=>{const [q,o,k]=TQ[i%TQ.length];let ch=Math.floor(r()*4);if(ch===k)ch=(ch+1)%4;const u=TU[(i+a.id)%TU.length];return{n,q,o,k,ch,unit:u[0],doc:u[1]}});
+        return{N,c,w,min:28+Math.floor(r()*30),wr}}
+    function testTab(a){
+        if(a.test==null)return`<div class="py-10 text-center text-sm text-outline">Результаты теста появятся после его завершения претендентом.${a.state==="none"?" Статус: «Не приступал».":""}</div>`;
+        const t=testRep(a),T=(k,v,s)=>`<div class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40"><p class="text-[11px] font-bold uppercase tracking-wider text-outline">${k}</p><p class="text-2xl font-black text-[#001453]">${v}</p><p class="text-xs text-outline">${s||"&nbsp;"}</p></div>`;
+        return`<p class="text-[11px] font-bold uppercase tracking-widest text-[#001453] mt-4 mb-2">Результаты теста</p>
+<div class="grid grid-cols-3 gap-3 mb-5">${T("Процент правильности",a.test+"%","порог "+THR.test+"%")}${T("Правильных ответов",t.c+" из "+t.N)}${T("Затрачено времени, мин",t.min,"из 60 мин")}</div>
+<p class="text-[11px] font-bold uppercase tracking-widest text-[#001453] mb-2">Детализация ответов претендента <span class="text-outline normal-case tracking-normal font-medium">— неправильные ответы: ${t.w}</span></p>
+${t.wr.length?`<div class="space-y-2">${t.wr.map(x=>`<details class="border border-outline-variant/40 rounded-xl bg-surface-container-lowest"><summary class="cursor-pointer list-none flex items-center justify-between gap-3 px-4 py-3"><span class="font-bold text-sm">Вопрос ${x.n}</span><span class="bg-red-600 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">Неправильный</span></summary><div class="px-4 pb-4 text-sm space-y-2 border-t border-outline-variant/30 pt-3"><p class="font-semibold">${esc(x.q)}</p><p class="p-2 rounded-lg bg-emerald-50 border border-emerald-300"><span class="text-[11px] font-bold uppercase text-emerald-800 block">Правильный вариант</span>${esc(x.o[x.k])}</p><p class="p-2 rounded-lg bg-red-50 border border-red-300"><span class="text-[11px] font-bold uppercase text-red-800 block">Ответ претендента</span>${esc(x.o[x.ch])}</p><p><span class="text-outline">Структурная единица: </span><b>${x.unit}</b></p><p><span class="text-outline">Документ: </span><button data-a="doclink" class="text-primary underline text-left">${x.doc}</button></p></div></details>`).join("")}</div>`:`<p class="text-sm text-outline py-4">Неправильных ответов нет.</p>`}`}
+    let alTab="info";
+    const BL=n=>n+" "+(n%10===1&&n%100!==11?"балл":[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?"балла":"баллов");
+    function openAL(id){const a=byId(id);cur=a;const x=ext(a),fin=FINAL.includes(a.state),tr=a.cat==="Стажер";
+        const R=(k,v)=>`<div class="flex justify-between gap-4 py-1.5 border-b border-outline-variant/20 text-sm">
+<span class="text-outline shrink-0 max-w-[40%]">${k}</span>
+<span class="font-semibold text-right">${v}</span>
+</div>`;
+        const FL=n=>`<button data-a="file" data-f="${n}" class="text-primary underline">${n}</button>`,CMP=(v,th,f)=>v==null?"—":`${BL(v)} (порог ${th}) — <b class="${v>=th?"text-emerald-700":"text-red-700"}">${v>=th?"Выполнен":"Не выполнен"}</b>${f?"<div class='text-xs font-normal'>"+FL(f)+"</div>":""}`;
+        const H=(ic,t)=>`<p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#001453] bg-surface-container-low rounded px-3 py-1.5 mt-4 mb-1"><span class="material-symbols-outlined text-base">${ic}</span>${t}</p>`;
+        const ack=a.ack?(a.ack.ok?`[✓] С аттестационным листом ознакомлен(а) ${fmt(a.ack.d)} в ${a.ack.t}`:`Отказался от ознакомления: ${fmt(a.ack.d)} в ${a.ack.t}`):"Ожидает ознакомления в личном кабинете";
+        const pnum="№ "+G.id.replace("Гр-","").replace("/","-"),pdate=G.signed?fmt(G.signed):" (дата подписания ЭЦП)";
+        const tOk=a.test!=null?(a.test>=THR.test?"🟢 порог выполнен":"🔴 порог не выполнен"):"",cOk=a.comp!=null?(a.comp>=THR.comp?"🟢 выполнен":"🔴 не выполнен"):"";
+        const decTxt=!(fin&&a.dec)?"Решение ещё не принято":a.state==="ok"?"🟢 "+(tr?"ПРИЗНАН ПОЛУЧИВШИМ ПРАВО НА ВЫПОЛНЕНИЕ РАБОТ ПО ТИ":"АТТЕСТОВАН ("+okText(a).toLowerCase()+")"):(a.state==="fail"||a.state==="removed"?"🔴 "+(tr?"ПРИЗНАН НЕ ПРОШЕДШИМ АТТЕСТАЦИЮ":"НЕ АТТЕСТОВАН")+(a.state==="removed"?" (отстранён от аттестации)":""):esc(a.dec));
+        const acts=!can()?`<p class="text-xs text-outline mr-auto self-center">Редактирование недоступно: ${G.signed?"Протокол уже подписан ЭЦП":"требуется роль Председателя АК"}.</p>`:a.test!=null?`${!a.ivOn?`<button data-a="iv" data-id="${a.id}" class="${B2}">Назначить собеседование</button>`:""}<button data-a="dec" data-id="${a.id}" class="${B1}">Внести результат и решение</button>`:"";
+        openM(`
+<div style="flex:none" class="shrink-0 flex justify-between items-start gap-3 border-b-2 border-outline-varian">
+<div>
+<h2 class="text-headline-md font-bold flex items-center gap-2">
+Аттестационный лист претендента</h2>
+<p class="text-xs text-on-surface-variant mt-1">К Протоколу заседания Аттестационной комиссии от ${pdate} ${pnum}${G.signed?"":" · черновик"}</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">${G.signed?`
+<span class="bg-emerald-600 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">подписан ЭЦП</span>`
+            :`<span class="bg-slate-400 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">Не подписан</span>`}
+<button data-a="close" class="w-9 h-9 rounded-lg border border-outline-variant/60 flex items-center justify-center hover:bg-surface-container-high" aria-label="Закрыть">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<div style="flex:none" class="shrink-0 flex gap-1 border-b border-outline-variant/40 mt-4">${[["info","Сведения о Претенденте"],["test","Отчет о прохождении теста"]].map(([k,t])=>`
+<button data-a="altab" data-t="${k}" class="px-4 py-2 text-sm font-bold -mb-px border-b-2
+${alTab===k?"border-[#001453] text-[#001453]":"border-transparent text-outline hover:text-on-surface"}">${t}
+</button>
+`).join("")}</div>
+<div style="flex:1 1 auto;min-height: 0;overflow-y:auto" class="flex-1 min-h-0 overflow-y-auto cs pr-2 -mr-2 pb-2">
+${alTab==="test"?testTab(a):`${H("person","1. Идентификационные сведения о претенденте")}
+${R("Фамилия, имя, отчество",a.fio)}
+${H("work","2. Сведения о месте работы и должности")}
+${R("Организация по регистрации",a.tor)}
+${R("Обособленное структурное подразделение",x.osp)}
+${R("Должность",x.pos)}
+${R("Дата приёма на работу",x.hire)}
+${R("Стаж",a.exp)}
+${H("school","3. Сведения об образовании и повышении квалификации")}
+${R("Образование",a.edu+" (диплом: "+x.dip+")")}
+${R("Специальность / квалификация",x.spec)}
+${R("Повышение квалификации",x.train)}
+${H("fact_check","4. Сведения об аттестации")}
+${R("Вид аттестации",x.extra?"Внеочередная":"Очередная")}
+${R("Дата проведения аттестации",G.signed?fmt(G.signed):"определяется датой подписания Протокола")}
+${R("Основание проведения",x.order)}
+${R("Состав комиссии","Председатель АК "+G.chair+"; члены АК: "+G.members.join(", ")+"; секретарь "+G.sec)}
+${H("bar_chart","5. Результаты оценки компонентов аттестации")}
+${R("Основание для внеочередной аттестации",x.extra?`Приказ от ${x.orderDate} № ${x.orderNo} (${FL("Приказ_"+x.orderNo+".pdf")})<div class="text-xs font-normal text-outline">Причина: ${x.reason}</div>`:"не требуется (аттестация очередная)")}
+${R("Результат аттестационного тестирования",CMP(a.test,THR.test))}
+${R("Аттестационная характеристика",tr?CMP(a.comp,THR.comp,"Характеристика_"+x.sn+".pdf"):CMP(a.comp!=null?x.chs:null,THR.comp,"Характеристика_"+x.sn+".pdf"))}
+${tr?R("Отчёт о стажировке (для стажёров)",CMP(a.comp!=null?x.rep:null,THR.comp,"Отчёт_о_стажировке_"+x.sn+".pdf")):R("Акт проверки правильности работ по технической инвентаризации (для действующих специалистов)",CMP(a.comp,THR.comp,"Акт_проверки_"+x.sn+".pdf"))}${R("Оценка собеседования",BL(a.ivOn?a.iv:0)+(a.ivOn?"":" (собеседование не проводилось)"))}
+${H("gavel","6. Решение аттестационной комиссии")}
+${R("Итоговое решение",decTxt)}${a.note?R("Обоснование",esc(a.note)):""}
+${R("Реквизиты протокола","Протокол заседания Аттестационной комиссии от "+pdate+" "+pnum)}
+${a.vio?R("Нарушение",esc(a.vio.type)+": "+esc(a.vio.desc))+R("Повторный допуск","не ранее "+fmt(a.vio.until)):""}${a.appeal?R("Апелляция","подана"):""}
+${H("verified","7. Электронная подпись и ознакомление")}
+${R("ЭЦП Председателя АК",G.signed?G.chair+" (сертификат № "+x.cert+", действителен до "+x.certTo+")":"будет проставлена при подписании Протокола")}
+${R("Отметка претендента",ack)}
+${G.signed&&["ok","fail","removed"].includes(a.state)&&!a.ack?`
+<div class="mt-3 p-2 border border-dashed border-outline rounded-lg text-xs">
+<span class="font-bold uppercase text-outline">Демо: личный кабинет претендента</span>
+<div class="flex flex-wrap gap-2 mt-2">
+<button data-a="ack1" class="${B2} !py-1 text-xs">Подтверждаю ознакомление</button>
+<button data-a="ack0" class="${B2} !py-1 text-xs">Отказаться от ознакомления</button>
+</div>
+</div>`:""}
+${acts?`
+<div class="flex flex-wrap gap-2 justify-end mt-4 pt-3 border-t border-outline-variant/30">
+<span class="text-[11px] font-bold uppercase tracking-wider text-outline mr-auto self-center">Действия комиссии</span>
+${acts}</div>`:""}
+<div class="flex flex-wrap gap-2 justify-between mt-4 pt-3 border-t border-outline-variant/30">
+<button data-a="pdf" class="${B2}" ${G.signed?"":"disabled title='Доступно после подписания Протокола ЭЦП'"}>Скачать PDF с ЭЦП</button>
+<button data-a="close" class="${B2}">Закрыть окно</button>
+</div>`}</div>`,"max-w-[900px]", "p-6 flex flex-col h-[90vh] overflow-hidden", "display:flex;flex-direction:column;height:90vh;overflow:hidden;box-sizing:border-box")}
     /* ---- Протокол ---- */
     function openProt(){const c=counts(),R=(k,v)=>`<p><b>${k}:</b> ${v}</p>`,vio=CAND.filter(a=>a.vio);
-        openM(`<h2 class="text-headline-md font-bold mb-3">Протокол заседания Аттестационной комиссии</h2><div class="text-sm space-y-1 mb-3">${R("Номер","ПА-"+G.id.replace("Гр-",""))}${R("Дата",G.signed?fmt(G.signed)+" (дата подписания ЭЦП)":fmt(parse(G.date))+" (проект, дата аттестации — дата подписания ЭЦП)")}${R("Время",G.time)}${R("Место",G.form+", "+G.place)}${R("Вид аттестации",G.kind)}${R("Состав АК","председатель "+G.chair+"; члены: "+G.members.join(", ")+"; секретарь "+G.sec)}${R("Результаты голосования","единогласно")}${R("Итого","явилось "+c.pr+", аттестовано "+c.ok+", не аттестовано "+(c.fail+c.rem)+", не явилось "+c.abs)}</div>
+        openM(`<h2 class="text-headline-md font-bold mb-3">Протокол заседания Аттестационной комиссии</h2><div class="text-sm space-y-1 mb-3">${R("Номер","ПА-"+G.id.replace("Гр-",""))}${R("Дата",G.signed?fmt(G.signed)+" (дата подписания ЭЦП)":fmt(parse(G.date))+" (дата аттестации — дата подписания ЭЦП)")}${R("Время",G.time)}${R("Место",G.form+", "+G.place)}${R("Вид аттестации",G.kind)}${R("Состав АК","председатель "+G.chair+"; члены: "+G.members.join(", ")+"; секретарь "+G.sec)}${R("Результаты голосования","единогласно")}${R("Итого","явилось "+c.pr+", аттестовано "+c.ok+", не аттестовано "+(c.fail+c.rem)+", не явилось "+c.abs)}</div>
 <div class="overflow-auto cs max-h-64 mb-3"><table class="w-full text-xs"><thead><tr class="text-left text-outline uppercase"><th class="py-1">Претендент</th><th>Тест</th><th>Хар./Кач.</th><th>Собес.</th><th>Решение</th></tr></thead><tbody>${CAND.map(a=>`<tr class="border-t border-outline-variant/30"><td class="py-1">${a.short}</td><td>${a.test??"—"}</td><td>${a.comp??"—"}</td><td>${a.ivOn?a.iv:"—"}</td><td>${a.dec||ST[sk(a)][0]}</td></tr>`).join("")}</tbody></table></div>
 ${vio.length?`<p class="text-sm font-bold mb-1">Отметки об отстранениях</p><ul class="list-disc pl-5 text-sm mb-3">${vio.map(a=>`<li>${a.short}: ${esc(a.vio.type)} — ${esc(a.vio.desc)}</li>`).join("")}</ul>`:""}
 <p class="text-xs text-outline mb-3">Формирует Секретарь АК. Подписывается ЭЦП Председателя АК. Хранится в ИС 15 лет.</p><div class="flex justify-end"><button data-a="close" class="${B2}">Закрыть</button></div>`)}
@@ -581,11 +699,15 @@ ${vio.length?`<p class="text-sm font-bold mb-1">Отметки об отстра
         else if(a==="finish"){G.done=TODAY;G.status="done";rstiPush();toast("Данные переданы в РСТИ. Статус группы: «Аттестация проведена»");render()}
         else if(a==="resend"){rstiPush();toast("Передача в РСТИ повторена");render()}
         else if(a==="prot")openProt();
-        else if(a==="al")openAL(id);
+        else if(a==="al"){alTab="info";openAL(id)}
+        else if(a==="altab"){alTab=b.dataset.t;openAL(cur.id)}
+        else if(a==="file")toast("Открывается файл "+b.dataset.f);
+        else if(a==="doclink")toast("Открывается документ-источник в новой вкладке");
         else if(a==="absent")openAbsent(id);else if(a==="absentOk")saveAbsent();
         else if(a==="remove")openRemove(id);else if(a==="removeOk")saveRemove();
         else if(a==="dec")openDec(id);else if(a==="decOk")saveDec();
         else if(a==="iv"){const x=byId(id);x.ivOn=true;if(x.state==="ok"||x.state==="fail")x.state="review",x.dec="";closeM();toast("Собеседование назначено, приглашение отправлено в личный кабинет претендента");render()}
+        else if(a==="pdf")toast("Скачан PDF Аттестационного листа с ЭЦП");
         else if(a==="ack1"||a==="ack0"){cur.ack={ok:a==="ack1",d:TODAY,t:nowT()};openAL(cur.id);toast("Отметка передана в Аттестационный лист и Протокол")}
     });
     $("role").onchange=e=>{role=e.target.value;render()};
