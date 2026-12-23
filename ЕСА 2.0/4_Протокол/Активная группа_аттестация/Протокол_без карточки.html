@@ -353,7 +353,7 @@
     const SUR=["Иванов","Петров","Сидоров","Козлов","Смирнов","Новиков","Морозов","Волков","Соловьёв","Васильев","Зайцев","Павлов","Семёнов","Голубев","Виноградов","Богданов","Воробьёв","Фёдоров","Михайлов","Беляев","Тарасов","Белов","Комаров","Орлов","Киселёв"];
     const NM=["Игорь","Пётр","Сергей","Анна","Мария","Олег","Елена","Андрей","Наталья","Дмитрий","Ольга","Алексей","Татьяна"],PT=["Иванович","Петрович","Сергеевич","Андреевна","Олеговна","Дмитриевич","Алексеевна"];
     const TORS=["РУП Минское областное агентство по государственной регистрации и земельному кадастру", "РУП Брестское агентство по государственной регистрации и земельному кадастру","РУП Витебское агентство по государственной регистрации и земельному кадастру", "РУП Гомельское агентство по государственной регистрации и земельному кадастру", "РУП Гродненское агентство по государственной регистрации и земельному кадастру","РУП Минское областное агентство по государственной регистрации и земельному кадастру","РУП Минское городское агентство по государственной регистрации и земельному кадастру"];
-    const CAND=SUR.map((s,i)=>{const r=rng(i*131+7),cat=i%3===1?"Стажер":"Специалист по ТИ";return{id:i+1,fio:`${s} ${NM[i%NM.length]} ${PT[(i*3)%PT.length]}`,short:`${s} ${NM[i%NM.length][0]}.${PT[(i*3)%PT.length][0]}.`,cat,tor:TORS[i%TORS.length],exp:cat==="Стажер"?"менее 1 года":(2+Math.floor(r()*14))+" лет",edu:["Высшее, БНТУ, 2016","Высшее, БГУ, 2019","Среднее специальное, 2012","Высшее, БарГУ, 2021"][i%4],qual:cat==="Стажер"?"не проходил":"Повышение квалификации, "+(2023+i%3),test:null,comp:null,iv:0,ivOn:false,state:"none",dec:"",note:"",vio:null,ack:null,appeal:false,absent:""}});
+    const CAND=SUR.map((s,i)=>{const r=rng(i*131+7),cat=i%3===1?"Стажер":"Специалист по ТИ";return{id:i+1,fio:`${s} ${NM[i%NM.length]} ${PT[(i*3)%PT.length]}`,short:`${s} ${NM[i%NM.length][0]}.${PT[(i*3)%PT.length][0]}.`,cat,tor:TORS[i%TORS.length],edu:["Высшее, БНТУ","Высшее, БГУ","Среднее специальное","Высшее, БГСХА"][i%4],qual:cat==="Стажер"?"не проходил":"Повышение квалификации, "+(2023+i%3),test:null,comp:null,iv:0,ivOn:false,state:"none",dec:"",note:"",vio:null,ack:null,appeal:false,absent:""}});
     const ST={none:["Не приступал","bg-surface-container-low","border-outline-variant","bg-slate-400"],
         testing:["В процессе","bg-amber-50","border-amber-400","bg-amber-500"],
         review:["На проверке","bg-sky-50","border-sky-400","bg-sky-500"],
@@ -553,7 +553,7 @@ ${lab("Решение Аттестационной комиссии",`<select id
         return{bd,hire,osp:`Отдел технической инвентаризации № ${1+a.id%4}`,pos:a.cat==="Стажер"?"Стажёр":"Специалист по технической инвентаризации "+(1+a.id%3)+" категории",
             dip:`${["КИ","МН","ВС","АВ"][a.id%4]} № ${100000+Math.floor(r()*899999)} от ${pd(1+Math.floor(r()*28))}.${pd(1+Math.floor(r()*12))}.${2010+Math.floor(r()*12)}`,
             spec:["Промышленное и гражданское строительство / Инженер","Землеустройство / Инженер","Геодезия / Инженер-геодезист","География / Географ"][a.id%4],
-            train:a.cat==="Стажер"?"не проходил":`Программа «Современные методы ТИ», Центр подготовки ГКИ, 72 ч. (Свид. № ${4000+a.id})`,
+            train:a.cat==="Стажер"?"не проходил":`Программа «Современные методы ТИ», Центр подготовки ГКИ, 20.09.2024, 72 ч., результат обучения, (Свид. № ${4000+a.id})`,
             order:"Приказ Республиканской организации от 15.09.2026 № 84-к",cert:"00"+(48192341+a.id*7),certTo:"15.10.2027",
             qi:(1.2+r()*1.2).toFixed(2),qp:`Протокол проверки качества от 10.09.2026 № ${10+a.id%9}`,ch:a.comp!=null?(a.comp>=THR.comp?"1 балл (положительная)":"0 баллов (отрицательная)"):"—",
             extra:a.id%5===0,reason:["По решению руководителя организации по регистрации","По результатам проверки качества работ","По обращению специалиста"][a.id%4],orderDate:"15.09.2026",orderNo:"84-к",
@@ -613,8 +613,8 @@ ${t.wr.length?`<div class="space-y-2">${t.wr.map(x=>`<details class="border bord
         const H=(ic,t)=>`<p class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-primary bg-surface-container-low rounded px-3 py-1.5 mt-4 mb-1"><span class="material-symbols-outlined text-base">${ic}</span>${t}</p>`;
         const ack=a.ack?(a.ack.ok?`[✓] С аттестационным листом ознакомлен(а) ${fmt(a.ack.d)} в ${a.ack.t}`:`Отказался от ознакомления: ${fmt(a.ack.d)} в ${a.ack.t}`):"Ожидает ознакомления в личном кабинете";
         const pnum="№ "+G.id.replace("Гр-","").replace("/","-"),pdate=G.signed?fmt(G.signed):" (дата подписания ЭЦП)";
-        const tOk=a.test!=null?(a.test>=THR.test?"🟢 порог выполнен":"🔴 порог не выполнен"):"",cOk=a.comp!=null?(a.comp>=THR.comp?"🟢 выполнен":"🔴 не выполнен"):"";
-        const decTxt=!(fin&&a.dec)?"Решение ещё не принято":a.state==="ok"?"🟢 "+(tr?"ПРИЗНАН ПОЛУЧИВШИМ ПРАВО НА ВЫПОЛНЕНИЕ РАБОТ ПО ТИ":"АТТЕСТОВАН ("+okText(a).toLowerCase()+")"):(a.state==="fail"||a.state==="removed"?"🔴 "+(tr?"ПРИЗНАН НЕ ПРОШЕДШИМ АТТЕСТАЦИЮ":"НЕ АТТЕСТОВАН")+(a.state==="removed"?" (отстранён от аттестации)":""):esc(a.dec));
+        const tOk=a.test!=null?(a.test>=THR.test?"порог выполнен":"порог не выполнен"):"",cOk=a.comp!=null?(a.comp>=THR.comp?"выполнен":"не выполнен"):"";
+        const decTxt=!(fin&&a.dec)?"Решение ещё не принято":a.state==="ok"?""+(tr?"ПРИЗНАН ПОЛУЧИВШИМ ПРАВО НА ВЫПОЛНЕНИЕ РАБОТ ПО ТИ":"АТТЕСТОВАН ("+okText(a).toLowerCase()+")"):(a.state==="fail"||a.state==="removed"?""+(tr?"ПРИЗНАН НЕ ПРОШЕДШИМ АТТЕСТАЦИЮ":"НЕ АТТЕСТОВАН")+(a.state==="removed"?" (отстранён от аттестации)":""):esc(a.dec));
         const acts=!can()?`<p class="text-xs text-outline mr-auto self-center">Редактирование недоступно: ${G.signed?"Протокол уже подписан ЭЦП":"требуется роль Председателя АК"}.</p>`:a.test!=null?`${!a.ivOn?`<button data-a="iv" data-id="${a.id}" class="${B2}">Назначить собеседование</button>`:""}<button data-a="dec" data-id="${a.id}" class="${B1}">Внести результат и решение</button>`:"";
         openM(`
 <div style="flex:none" class="shrink-0 flex justify-between bg-surface-container-low items-start gap-3 px-8 pt-6 pb-2">
@@ -624,7 +624,7 @@ ${t.wr.length?`<div class="space-y-2">${t.wr.map(x=>`<details class="border bord
 <p class="text-xs text-on-surface-variant mt-4">К Протоколу заседания Аттестационной комиссии от ${pdate} ${pnum}${G.signed?"":" · черновик"}</p>
 </div>
 <div class="flex items-center gap-2 shrink-0">${G.signed?`
-<span class="bg-emerald-600 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">подписан ЭЦП</span>`
+<span class="bg-emerald-500 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">подписан ЭЦП</span>`
             :`<span class="bg-slate-400 text-on-primary text-[10px] px-2 py-1 rounded font-black uppercase tracking-wider">Не подписан</span>`}
 <button data-a="close" class="w-9 h-9 rounded-lg border border-outline-variant/60 flex items-center justify-center hover:bg-surface-container-high" aria-label="Закрыть">
 <span class="material-symbols-outlined">close</span>
@@ -640,11 +640,10 @@ ${alTab===k?"text-primary":"bg-surface-container-low text-outline hover:text-on-
 ${alTab==="test"?testTab(a):`${H("person","1. Идентификационные сведения о претенденте")}
 ${R("Фамилия, имя, отчество",a.fio)}
 ${H("work","2. Сведения о месте работы и должности")}
-${R("Организация по регистрации",a.tor)}
+${R("Организация",a.tor)}
 ${R("Обособленное структурное подразделение",x.osp)}
 ${R("Должность",x.pos)}
 ${R("Дата приёма на работу",x.hire)}
-${R("Стаж",a.exp)}
 ${H("school","3. Сведения об образовании и повышении квалификации")}
 ${R("Образование",a.edu+" (диплом: "+x.dip+")")}
 ${R("Специальность / квалификация",x.spec)}
@@ -652,10 +651,8 @@ ${R("Повышение квалификации",x.train)}
 ${H("fact_check","4. Сведения об аттестации")}
 ${R("Вид аттестации",x.extra?"Внеочередная":"Очередная")}
 ${R("Дата проведения аттестации",G.signed?fmt(G.signed):"определяется датой подписания Протокола")}
-${R("Основание проведения",x.order)}
-${R("Состав комиссии","Председатель АК "+G.chair+"; члены АК: "+G.members.join(", ")+"; секретарь "+G.sec)}
+${R("Основание проведения",x.extra?`Приказ организации от 15.09.2026 № 84-к (${FL("Приказ_"+x.orderNo+".pdf")})`:x.order)}
 ${H("bar_chart","5. Результаты оценки компонентов аттестации")}
-${R("Основание для внеочередной аттестации",x.extra?`Приказ от ${x.orderDate} № ${x.orderNo} (${FL("Приказ_"+x.orderNo+".pdf")})<div class="text-xs font-normal text-outline">Причина: ${x.reason}</div>`:"не требуется (аттестация очередная)")}
 ${R("Результат аттестационного тестирования",CMP(a.test,THR.test))}
 ${R("Аттестационная характеристика",tr?CMP(a.comp,THR.comp,"Характеристика_"+x.sn+".pdf"):CMP(a.comp!=null?x.chs:null,THR.comp,"Характеристика_"+x.sn+".pdf"))}
 ${tr?R("Отчёт о стажировке (для стажёров)",CMP(a.comp!=null?x.rep:null,THR.comp,"Отчёт_о_стажировке_"+x.sn+".pdf")):R("Акт проверки правильности работ по технической инвентаризации (для действующих специалистов)",CMP(a.comp,THR.comp,"Акт_проверки_"+x.sn+".pdf"))}
